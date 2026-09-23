@@ -7,23 +7,16 @@ import { apiClient, tokenStore } from "./client";
  * fallback for auth. See api/config.js for why.
  */
 
-export async function login({ email, password }) {
-  const { data } = await apiClient.post("/accounts/login/", { email, password });
+export async function login(payload) {
+  const { data } = await apiClient.post("/accounts/login/", payload);
   tokenStore.setTokens({ access: data.access, refresh: data.refresh });
   return decodeUser(data.access);
 }
 
-export async function register({ email, password, first_name, last_name, phone_number, role }) {
+export async function register(payload) {
   // RegisterSerializer only accepts role="farmer" or role="survey_officer" —
   // admin accounts are created via createsuperuser/Django admin only.
-  const { data } = await apiClient.post("/accounts/register/", {
-    email,
-    password,
-    first_name,
-    last_name,
-    phone_number,
-    role,
-  });
+  const { data } = await apiClient.post("/accounts/register/", payload);
   return data;
 }
 
