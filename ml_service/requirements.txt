@@ -7,4 +7,6 @@ onnxruntime
 numpy
 python-dotenv
 gradio
-spaces
+# NOTE: 'spaces' is a Hugging Face ZeroGPU-only package — DO NOT install locally.
+# It is listed only as a reminder that app.py uses it on HF Spaces.
+# app.py handles the missing import gracefully and falls back to CPU inference.

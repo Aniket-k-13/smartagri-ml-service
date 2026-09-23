@@ -23,12 +23,14 @@ from __future__ import annotations
 import json
 import logging
 import os
+from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile, status
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from backend.auth import verify_api_key
@@ -97,7 +99,15 @@ class PredictResponse(BaseModel):
 
 
 # ── / root endpoint ──────────────────────────────────────────────────────────
+_DASHBOARD_HTML = Path(__file__).parent.parent / "dashboard.html"
 
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+async def root():
+    """Serve the interactive dashboard for local testing."""
+    if _DASHBOARD_HTML.exists():
+        return HTMLResponse(_DASHBOARD_HTML.read_text(encoding="utf-8"))
+    return HTMLResponse("<h1>SmartAgri ML Service</h1><p>Visit <a href='/docs'>/docs</a> for the API.</p>")
 
 
 # ── /health endpoint ──────────────────────────────────────────────────────────
