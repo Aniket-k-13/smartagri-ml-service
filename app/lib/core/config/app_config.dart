@@ -13,7 +13,10 @@ class AppConfig {
   //   flutter run --dart-define=API_BASE_URL=https://<new-subdomain>.trycloudflare.com/api
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://lying-lodge-owner-gore.trycloudflare.com/api',
+    // Defaulting to localhost. 
+    // IMPORTANT: If running on an Android Emulator, change this to:
+    // defaultValue: 'http://10.0.2.2:8000/api',
+    defaultValue: 'http://localhost:8000/api',
   );
 
   static const Duration connectTimeout = Duration(seconds: 15);
