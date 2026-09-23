@@ -14,12 +14,17 @@ from rest_framework import generics, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .serializers import (
     ChangePasswordSerializer,
+    SmartAgriTokenObtainPairSerializer,
     UserMeSerializer,
     UserRegistrationSerializer,
 )
+
+class SmartAgriTokenObtainPairView(TokenObtainPairView):
+    serializer_class = SmartAgriTokenObtainPairSerializer
 
 
 class RegisterView(generics.CreateAPIView):

@@ -5,10 +5,22 @@ Serializers for the accounts app.
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 from .roles import Roles
 
 User = get_user_model()
+
+
+class SmartAgriTokenObtainPairSerializer(TokenObtainPairSerializer):
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        # Add custom claims
+        token["email"] = user.email
+        token["role"] = user.role
+        token["full_name"] = user.get_full_name()
+        return token
 
 
 class UserRegistrationSerializer(serializers.ModelSerializer):
