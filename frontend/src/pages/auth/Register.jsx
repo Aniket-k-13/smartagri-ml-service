@@ -22,7 +22,16 @@ export default function Register() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const result = await register(form).catch(() => null);
+    const payload = {
+      ...form,
+      username: form.email, // backend requires a username
+      password2: form.password, // backend requires confirmation password
+      phone: form.phone_number,
+    };
+    // Remove the frontend-only phone_number field
+    delete payload.phone_number;
+
+    const result = await register(payload).catch(() => null);
     if (result) setDone(true);
   }
 

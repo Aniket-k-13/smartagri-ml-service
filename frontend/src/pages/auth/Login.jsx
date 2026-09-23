@@ -11,7 +11,11 @@ export default function Login() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const user = await login(form).catch(() => null);
+    const payload = {
+      username: form.email,
+      password: form.password,
+    };
+    const user = await login(payload).catch(() => null);
     if (!user) return;
 
     const from = location.state?.from;
