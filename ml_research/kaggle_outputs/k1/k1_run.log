@@ -1,0 +1,93 @@
+=== [1] INPUT TREE SCAN ===
+  /kaggle/input -> 0 imgs, 1 dirs, other=[]
+  /kaggle/input/datasets -> 0 imgs, 1 dirs, other=[]
+  /kaggle/input/datasets/nile9641 -> 0 imgs, 1 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection -> 0 imgs, 2 dirs, other=['Metadata.xlsx']
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/early_leaf_spot_1 -> 409 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/early_rust_1 -> 409 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/healthy_leaf_1 -> 409 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/late_leaf_spot_1 -> 405 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/nutrition_deficiency_1 -> 410 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/rust_1 -> 409 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/early_leaf_spot_1 -> 1322 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/early_rust_1 -> 1064 imgs, 0 dirs, other=['.jpg']
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/healthy_leaf_1 -> 1462 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/late_leaf_spot_1 -> 1491 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/nutrition_deficiency_1 -> 1255 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/rust_1 -> 1315 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/early_leaf_spot -> 885 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/healthy leaf -> 929 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/late leaf spot -> 689 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/nutrition deficiency -> 329 imgs, 0 dirs, other=[]
+  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/rust -> 226 imgs, 0 dirs, other=[]
+Discovered Raw_Data=/kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data
+Discovered PreSplit=/kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset
+
+=== [2] AUDITING Raw_Data (3058 files) ===
+  Corrupt dropped: 0
+  Exact MD5 duplicates: 0
+  EXIF non-1 orientation tags fixed: 0
+  Resolution counts: {(1200, 800): 3058}
+  Blur variance (1%/50%/99%): [ 402.41 1066.57 3647.88]
+  Very blurry (blur_var < 15): 0
+  dhash<=3 groups: 3049 | imgs in multi-img clusters: 16 (0.52%)
+
+  Raw_Data Cleaned Split Breakdown:
+split                 test  train  val   All
+label                                       
+early_leaf_spot        133    629  123   885
+healthy_leaf           130    662  137   929
+late_leaf_spot          96    497   96   689
+nutrition_deficiency    50    233   46   329
+rust                    29    163   34   226
+All                    438   2184  436  3058
+
+=== [3] AUDITING Pre-Split Archive (10360 images) ===
+fn_kind  aug_dr  copy_suffix  orig_num    All
+split                                        
+test       2421           18        12   2451
+train      6915          755       239   7909
+All        9336          773       251  10360
+  PreSplit stats: {'total': 10360, 'train_n': 7909, 'test_n': 2451, 'train_dr_n': 6915, 'test_dr_n': 2421, 'corrupt': 0, 'exact_md5_test_in_train': 0, 'dihedral_dhash_exact_test_in_train': 0}
+
+=== [4] GPU & 5-MODEL SMOKE TEST ===
+Installing onnx + onnxruntime...
+PyTorch: 2.11.0+cu130 | timm: 1.0.30 | ORT: 1.32.0
+CUDA available: True
+GPU: Tesla T4 | VRAM GB: 15.64
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+model.safetensors: reconstructing file:   0%|          |  0.00B / 14.2MB            [Amodel.safetensors: downloading bytes:           |  0.00B            model.safetensors: downloading bytes: 4         |  676kB            model.safetensors: downloading bytes: ##6       | 3.77MB, 66.6kB/s  model.safetensors: downloading bytes: #########3| 13.3MB,  369kB/s  
+model.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB            [Amodel.safetensors: downloading bytes: ##########| 13.5MB, 1.31MB/s  model.safetensors: downloading bytes: ##########| 13.5MB, 1.31MB/s  
+model.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB, 1.38MB/s  
+/kaggle/src/script.py:302: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,
+  OK mobilenetv2_100: 2.23M params | download+step+onnx=10.53s | onnx=True
+
+model.safetensors: reconstructing file:   0%|          |  0.00B / 21.4MB            [Amodel.safetensors: downloading bytes:           |  0.00B            
+model.safetensors: reconstructing file:   7%|6         | 1.46MB / 21.4MB            [Amodel.safetensors: downloading bytes: #9        | 4.23MB            model.safetensors: downloading bytes: ##5       | 5.40MB,  418kB/s  model.safetensors: downloading bytes: ###6      | 7.85MB,  529kB/s  model.safetensors: downloading bytes: #####5    | 11.8MB,  764kB/s  model.safetensors: downloading bytes: #######2  | 15.5MB, 1.14MB/s  
+model.safetensors: reconstructing file: 100%|##########| 21.4MB / 21.4MB,  145kB/s  [Amodel.safetensors: downloading bytes: #########4| 20.2MB, 1.50MB/s  model.safetensors: downloading bytes: ##########| 20.2MB, 1.94MB/s  model.safetensors: downloading bytes: ##########| 20.2MB, 1.94MB/s  
+model.safetensors: reconstructing file: 100%|##########| 21.4MB / 21.4MB, 2.07MB/s  
+  OK efficientnet_b0: 4.01M params | download+step+onnx=2.88s | onnx=True
+
+model.safetensors: reconstructing file:   0%|          |  0.00B /  102MB            [Amodel.safetensors: downloading bytes:           |  0.00B            
+model.safetensors: reconstructing file:   0%|          | 12.5kB /  102MB            [Amodel.safetensors: downloading bytes: 1         | 1.20MB            
+model.safetensors: reconstructing file:   3%|2         | 2.81MB /  102MB, 1.23kB/s  [Amodel.safetensors: downloading bytes: #3        | 14.0MB,  119kB/s  
+model.safetensors: reconstructing file:   5%|5         | 5.40MB /  102MB,  277kB/s  [Amodel.safetensors: downloading bytes: ###1      | 32.0MB, 2.06MB/s  model.safetensors: downloading bytes: ####3     | 44.7MB, 3.57MB/s  model.safetensors: downloading bytes: #####6    | 57.7MB, 4.96MB/s  model.safetensors: downloading bytes: ######4   | 65.7MB, 5.46MB/s  model.safetensors: downloading bytes: #######4  | 76.2MB, 6.17MB/s  model.safetensors: downloading bytes: ########9 | 91.9MB, 7.69MB/s  
+model.safetensors: reconstructing file:  69%|######9   | 70.9MB /  102MB,  525kB/s  [Amodel.safetensors: downloading bytes: ##########| 96.2MB, 8.81MB/s  model.safetensors: downloading bytes: ##########| 96.2MB, 8.81MB/s  
+model.safetensors: reconstructing file: 100%|##########|  102MB /  102MB, 9.68MB/s  
+  OK resnet50: 23.52M params | download+step+onnx=5.11s | onnx=True
+
+model.safetensors: reconstructing file:   0%|          |  0.00B /  114MB            [Amodel.safetensors: downloading bytes:           |  0.00B            model.safetensors: downloading bytes: 7         | 9.01MB            model.safetensors: downloading bytes: ##1       | 24.1MB,  887kB/s  model.safetensors: downloading bytes: #####     | 57.8MB, 2.37MB/s  model.safetensors: downloading bytes: #######9  | 91.4MB, 5.64MB/s  
+model.safetensors: reconstructing file: 100%|##########|  114MB /  114MB            [Amodel.safetensors: downloading bytes: ##########|  109MB, 10.3MB/s  model.safetensors: downloading bytes: ##########|  109MB, 10.3MB/s  
+model.safetensors: reconstructing file: 100%|##########|  114MB /  114MB, 11.1MB/s  
+  OK convnext_tiny: 27.82M params | download+step+onnx=8.66s | onnx=True
+
+model.safetensors: reconstructing file:   0%|          |  0.00B /  114MB            [Amodel.safetensors: downloading bytes:           |  0.00B            model.safetensors: downloading bytes: 6         | 7.74MB            model.safetensors: downloading bytes: ##9       | 34.0MB,  762kB/s  model.safetensors: downloading bytes: #####8    | 67.0MB, 4.39MB/s  model.safetensors: downloading bytes: #######9  | 90.6MB, 7.86MB/s  
+model.safetensors: reconstructing file: 100%|##########|  114MB /  114MB            [Amodel.safetensors: downloading bytes: #########3|  107MB, 9.60MB/s  model.safetensors: downloading bytes: ##########|  107MB, 10.0MB/s  model.safetensors: downloading bytes: ##########|  107MB, 10.0MB/s  
+model.safetensors: reconstructing file: 100%|##########|  114MB /  114MB, 11.0MB/s  
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:2254: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not condition:
+  OK swin_tiny_patch4_window7_224: 27.52M params | download+step+onnx=6.15s | onnx=True
+
+=== K1 COMPLETE in 596.4 s ===

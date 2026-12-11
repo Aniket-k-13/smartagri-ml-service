@@ -1,0 +1,100 @@
+[{"stream_name":"stdout","time":3.886330308,"data":"=== [1] INPUT TREE SCAN ===\n"}
+,{"stream_name":"stdout","time":3.886420368,"data":"  /kaggle/input -\u003e 0 imgs, 1 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":3.8865662260000002,"data":"  /kaggle/input/datasets -\u003e 0 imgs, 1 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":3.886646929,"data":"  /kaggle/input/datasets/nile9641 -\u003e 0 imgs, 1 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":4.370380592,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection -\u003e 0 imgs, 2 dirs, other=['Metadata.xlsx']\n"}
+,{"stream_name":"stdout","time":5.411793962,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/early_leaf_spot_1 -\u003e 409 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":5.684225381,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/early_rust_1 -\u003e 409 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":6.01021773,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/healthy_leaf_1 -\u003e 409 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":6.307267025,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/late_leaf_spot_1 -\u003e 405 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":6.637355422,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/nutrition_deficiency_1 -\u003e 410 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":6.930819442,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/test/rust_1 -\u003e 409 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":7.6982505549999996,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/early_leaf_spot_1 -\u003e 1322 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":8.129168077,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/early_rust_1 -\u003e 1064 imgs, 0 dirs, other=['.jpg']\n"}
+,{"stream_name":"stdout","time":8.608979259,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/healthy_leaf_1 -\u003e 1462 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":9.086449525,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/late_leaf_spot_1 -\u003e 1491 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":9.515622675,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/nutrition_deficiency_1 -\u003e 1255 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":9.950857579000001,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset/train/rust_1 -\u003e 1315 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":10.640817604,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/early_leaf_spot -\u003e 885 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":11.01470652,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/healthy leaf -\u003e 929 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":11.346981273,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/late leaf spot -\u003e 689 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":11.554860099999999,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/nutrition deficiency -\u003e 329 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":11.792258585,"data":"  /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/rust -\u003e 226 imgs, 0 dirs, other=[]\n"}
+,{"stream_name":"stdout","time":11.812616409,"data":"Discovered Raw_Data=/kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data\n"}
+,{"stream_name":"stdout","time":11.812636142,"data":"Discovered PreSplit=/kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Groundnut_Leaf_dataset/Groundnut_Leaf_dataset\n"}
+,{"stream_name":"stdout","time":12.68334225,"data":"\n"}
+,{"stream_name":"stdout","time":12.68337408,"data":"=== [2] AUDITING Raw_Data (3058 files) ===\n"}
+,{"stream_name":"stdout","time":254.174653819,"data":"  Corrupt dropped: 0\n"}
+,{"stream_name":"stdout","time":254.174704128,"data":"  Exact MD5 duplicates: 0\n"}
+,{"stream_name":"stdout","time":254.174712325,"data":"  EXIF non-1 orientation tags fixed: 0\n"}
+,{"stream_name":"stdout","time":254.176235327,"data":"  Resolution counts: {(1200, 800): 3058}\n"}
+,{"stream_name":"stdout","time":254.17684762,"data":"  Blur variance (1%/50%/99%): [ 402.41 1066.57 3647.88]\n"}
+,{"stream_name":"stdout","time":254.176868279,"data":"  Very blurry (blur_var \u003c 15): 0\n"}
+,{"stream_name":"stdout","time":254.177928464,"data":"  dhash\u003c=3 groups: 3049 | imgs in multi-img clusters: 16 (0.52%)\n"}
+,{"stream_name":"stdout","time":254.177948773,"data":"\n"}
+,{"stream_name":"stdout","time":254.177954615,"data":"  Raw_Data Cleaned Split Breakdown:\n"}
+,{"stream_name":"stdout","time":254.227953894,"data":"split                 test  train  val   All\n"}
+,{"stream_name":"stdout","time":254.228003428,"data":"label                                       \n"}
+,{"stream_name":"stdout","time":254.22801139,"data":"early_leaf_spot        133    629  123   885\n"}
+,{"stream_name":"stdout","time":254.228017193,"data":"healthy_leaf           130    662  137   929\n"}
+,{"stream_name":"stdout","time":254.22802305,"data":"late_leaf_spot          96    497   96   689\n"}
+,{"stream_name":"stdout","time":254.228028963,"data":"nutrition_deficiency    50    233   46   329\n"}
+,{"stream_name":"stdout","time":254.228034496,"data":"rust                    29    163   34   226\n"}
+,{"stream_name":"stdout","time":254.228039917,"data":"All                    438   2184  436  3058\n"}
+,{"stream_name":"stdout","time":258.508711228,"data":"\n"}
+,{"stream_name":"stdout","time":258.508741251,"data":"=== [3] AUDITING Pre-Split Archive (10360 images) ===\n"}
+,{"stream_name":"stdout","time":258.533349081,"data":"fn_kind  aug_dr  copy_suffix  orig_num    All\n"}
+,{"stream_name":"stdout","time":258.533379869,"data":"split                                        \n"}
+,{"stream_name":"stdout","time":258.533384058,"data":"test       2421           18        12   2451\n"}
+,{"stream_name":"stdout","time":258.533387416,"data":"train      6915          755       239   7909\n"}
+,{"stream_name":"stdout","time":258.53339247,"data":"All        9336          773       251  10360\n"}
+,{"stream_name":"stdout","time":540.171414097,"data":"  PreSplit stats: {'total': 10360, 'train_n': 7909, 'test_n': 2451, 'train_dr_n': 6915, 'test_dr_n': 2421, 'corrupt': 0, 'exact_md5_test_in_train': 0, 'dihedral_dhash_exact_test_in_train': 0}\n"}
+,{"stream_name":"stdout","time":541.476473824,"data":"\n"}
+,{"stream_name":"stdout","time":541.476508599,"data":"=== [4] GPU \u0026 5-MODEL SMOKE TEST ===\n"}
+,{"stream_name":"stdout","time":541.476860566,"data":"Installing onnx + onnxruntime...\n"}
+,{"stream_name":"stdout","time":566.385680319,"data":"PyTorch: 2.11.0+cu130 | timm: 1.0.30 | ORT: 1.32.0\n"}
+,{"stream_name":"stdout","time":566.635855265,"data":"CUDA available: True\n"}
+,{"stream_name":"stdout","time":566.687549146,"data":"GPU: Tesla T4 | VRAM GB: 15.64\n"}
+,{"stream_name":"stderr","time":567.29363065,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":567.452263907,"data":"\n"}
+,{"stream_name":"stderr","time":568.519316315,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B / 14.2MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \rmodel.safetensors: downloading bytes: 4         |  676kB            \rmodel.safetensors: downloading bytes: ##6       | 3.77MB, 66.6kB/s  \rmodel.safetensors: downloading bytes: #########3| 13.3MB,  369kB/s  \n"}
+,{"stream_name":"stderr","time":568.520159262,"data":"\rmodel.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB            \u001b[A\rmodel.safetensors: downloading bytes: ##########| 13.5MB, 1.31MB/s  \rmodel.safetensors: downloading bytes: ##########| 13.5MB, 1.31MB/s  \n"}
+,{"stream_name":"stderr","time":568.520419465,"data":"\rmodel.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB, 1.38MB/s  \n"}
+,{"stream_name":"stderr","time":576.400049921,"data":"/kaggle/src/script.py:302: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":576.400110749,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stdout","time":577.503557247,"data":"  OK mobilenetv2_100: 2.23M params | download+step+onnx=10.53s | onnx=True\n"}
+,{"stream_name":"stderr","time":577.79917245,"data":"\n"}
+,{"stream_name":"stderr","time":578.328749829,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B / 21.4MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \n"}
+,{"stream_name":"stderr","time":578.831676798,"data":"\rmodel.safetensors: reconstructing file:   7%|6         | 1.46MB / 21.4MB            \u001b[A\rmodel.safetensors: downloading bytes: #9        | 4.23MB            \rmodel.safetensors: downloading bytes: ##5       | 5.40MB,  418kB/s  \rmodel.safetensors: downloading bytes: ###6      | 7.85MB,  529kB/s  \rmodel.safetensors: downloading bytes: #####5    | 11.8MB,  764kB/s  \rmodel.safetensors: downloading bytes: #######2  | 15.5MB, 1.14MB/s  \n"}
+,{"stream_name":"stderr","time":578.874587508,"data":"\rmodel.safetensors: reconstructing file: 100%|##########| 21.4MB / 21.4MB,  145kB/s  \u001b[A\rmodel.safetensors: downloading bytes: #########4| 20.2MB, 1.50MB/s  \rmodel.safetensors: downloading bytes: ##########| 20.2MB, 1.94MB/s  \rmodel.safetensors: downloading bytes: ##########| 20.2MB, 1.94MB/s  \n"}
+,{"stream_name":"stderr","time":578.87485964,"data":"\rmodel.safetensors: reconstructing file: 100%|##########| 21.4MB / 21.4MB, 2.07MB/s  \n"}
+,{"stream_name":"stdout","time":580.38211082,"data":"  OK efficientnet_b0: 4.01M params | download+step+onnx=2.88s | onnx=True\n"}
+,{"stream_name":"stderr","time":580.849616201,"data":"\n"}
+,{"stream_name":"stderr","time":581.380438225,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B /  102MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \n"}
+,{"stream_name":"stderr","time":581.480606485,"data":"\rmodel.safetensors: reconstructing file:   0%|          | 12.5kB /  102MB            \u001b[A\rmodel.safetensors: downloading bytes: 1         | 1.20MB            \n"}
+,{"stream_name":"stderr","time":581.681759777,"data":"\rmodel.safetensors: reconstructing file:   3%|2         | 2.81MB /  102MB, 1.23kB/s  \u001b[A\rmodel.safetensors: downloading bytes: #3        | 14.0MB,  119kB/s  \n"}
+,{"stream_name":"stderr","time":582.585885186,"data":"\rmodel.safetensors: reconstructing file:   5%|5         | 5.40MB /  102MB,  277kB/s  \u001b[A\rmodel.safetensors: downloading bytes: ###1      | 32.0MB, 2.06MB/s  \rmodel.safetensors: downloading bytes: ####3     | 44.7MB, 3.57MB/s  \rmodel.safetensors: downloading bytes: #####6    | 57.7MB, 4.96MB/s  \rmodel.safetensors: downloading bytes: ######4   | 65.7MB, 5.46MB/s  \rmodel.safetensors: downloading bytes: #######4  | 76.2MB, 6.17MB/s  \rmodel.safetensors: downloading bytes: ########9 | 91.9MB, 7.69MB/s  \n"}
+,{"stream_name":"stderr","time":582.667978137,"data":"\rmodel.safetensors: reconstructing file:  69%|######9   | 70.9MB /  102MB,  525kB/s  \u001b[A\rmodel.safetensors: downloading bytes: ##########| 96.2MB, 8.81MB/s  \rmodel.safetensors: downloading bytes: ##########| 96.2MB, 8.81MB/s  \n"}
+,{"stream_name":"stderr","time":582.668300622,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  102MB /  102MB, 9.68MB/s  \n"}
+,{"stream_name":"stdout","time":585.488738077,"data":"  OK resnet50: 23.52M params | download+step+onnx=5.11s | onnx=True\n"}
+,{"stream_name":"stderr","time":586.005338242,"data":"\n"}
+,{"stream_name":"stderr","time":587.235328775,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B /  114MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \rmodel.safetensors: downloading bytes: 7         | 9.01MB            \rmodel.safetensors: downloading bytes: ##1       | 24.1MB,  887kB/s  \rmodel.safetensors: downloading bytes: #####     | 57.8MB, 2.37MB/s  \rmodel.safetensors: downloading bytes: #######9  | 91.4MB, 5.64MB/s  \n"}
+,{"stream_name":"stderr","time":587.291324775,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB            \u001b[A\rmodel.safetensors: downloading bytes: ##########|  109MB, 10.3MB/s  \rmodel.safetensors: downloading bytes: ##########|  109MB, 10.3MB/s  \n"}
+,{"stream_name":"stderr","time":587.292389153,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB, 11.1MB/s  \n"}
+,{"stream_name":"stdout","time":594.151232844,"data":"  OK convnext_tiny: 27.82M params | download+step+onnx=8.66s | onnx=True\n"}
+,{"stream_name":"stderr","time":594.775438226,"data":"\n"}
+,{"stream_name":"stderr","time":596.106672698,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B /  114MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \rmodel.safetensors: downloading bytes: 6         | 7.74MB            \rmodel.safetensors: downloading bytes: ##9       | 34.0MB,  762kB/s  \rmodel.safetensors: downloading bytes: #####8    | 67.0MB, 4.39MB/s  \rmodel.safetensors: downloading bytes: #######9  | 90.6MB, 7.86MB/s  \n"}
+,{"stream_name":"stderr","time":596.198078044,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB            \u001b[A\rmodel.safetensors: downloading bytes: #########3|  107MB, 9.60MB/s  \rmodel.safetensors: downloading bytes: ##########|  107MB, 10.0MB/s  \rmodel.safetensors: downloading bytes: ##########|  107MB, 10.0MB/s  \n"}
+,{"stream_name":"stderr","time":596.198305958,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB, 11.0MB/s  \n"}
+,{"stream_name":"stderr","time":597.029992004,"data":"/usr/local/lib/python3.13/dist-packages/torch/__init__.py:2254: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!\n"}
+,{"stream_name":"stderr","time":597.030032623,"data":"  if not condition:\n"}
+,{"stream_name":"stdout","time":600.299441234,"data":"  OK swin_tiny_patch4_window7_224: 27.52M params | download+step+onnx=6.15s | onnx=True\n"}
+,{"stream_name":"stdout","time":600.303542202,"data":"\n"}
+,{"stream_name":"stdout","time":600.303808422,"data":"=== K1 COMPLETE in 596.4 s ===\n"}
+,{"stream_name":"stderr","time":608.724813071,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":608.72485432,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":608.98581256,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":608.985863799,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":609.780153716,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":610.930117181,"data":"[NbConvertApp] Writing 364646 bytes to __results__.html\n"}
+]

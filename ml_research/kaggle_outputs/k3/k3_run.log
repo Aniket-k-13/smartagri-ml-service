@@ -1,0 +1,52 @@
+=== [1] Caching 10360 Pre-Split 10k images ===
+=== [2] Extracting ResNet50 embeddings across 10,360 images ===
+
+model.safetensors: reconstructing file:   0%|          |  0.00B /  102MB            [Amodel.safetensors: downloading bytes:           |  0.00B            
+model.safetensors: reconstructing file:   0%|          | 12.5kB /  102MB            [Amodel.safetensors: downloading bytes: 1         | 1.89MB            
+model.safetensors: reconstructing file:   3%|2         | 2.83MB /  102MB, 1.22kB/s  [Amodel.safetensors: downloading bytes: #8        | 18.5MB,  185kB/s  model.safetensors: downloading bytes: ###8      | 39.0MB, 2.49MB/s  
+model.safetensors: reconstructing file:  13%|#2        | 13.3MB /  102MB,  277kB/s  [Amodel.safetensors: downloading bytes: #####2    | 54.1MB, 3.76MB/s  
+model.safetensors: reconstructing file:  17%|#7        | 17.6MB /  102MB, 1.29MB/s  [Amodel.safetensors: downloading bytes: #######5  | 76.9MB, 6.09MB/s  
+model.safetensors: reconstructing file:  98%|#########8|  101MB /  102MB, 1.68MB/s  [Amodel.safetensors: downloading bytes: #########3| 96.2MB, 7.89MB/s  model.safetensors: downloading bytes: ##########| 96.2MB, 9.00MB/s  model.safetensors: downloading bytes: ##########| 96.2MB, 9.00MB/s  
+model.safetensors: reconstructing file: 100%|##########|  102MB /  102MB, 9.70MB/s  
+  Test-to-Train Nearest-Neighbor Embedding Similarity: {'n_test': 2451, 'mean_nn_cos': 0.8865962028503418, 'median_nn_cos': 0.8874638676643372, 'p90_nn_cos': 0.9549280405044556, 'frac_ge_085': 0.7066503467972256, 'frac_ge_090': 0.44512443900448795, 'frac_ge_093': 0.3198694410444716}
+  10k cluster cos>=0.9: groups=1029, max_cluster=1649
+  10k cluster cos>=0.92: groups=2096, max_cluster=1579
+  10k cluster cos>=0.94: groups=4149, max_cluster=1204
+
+=== [3] Running Official Pre-Split vs Clustered Group-Split (2 archs x 3 seeds) ===
+
+model.safetensors: reconstructing file:   0%|          |  0.00B / 14.2MB            [Amodel.safetensors: downloading bytes:           |  0.00B            model.safetensors: downloading bytes: ####4     | 6.29MB            
+model.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB            [Amodel.safetensors: downloading bytes: #########5| 13.5MB,  622kB/s  model.safetensors: downloading bytes: ##########| 13.5MB, 1.32MB/s  model.safetensors: downloading bytes: ##########| 13.5MB, 1.32MB/s  
+model.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB, 1.40MB/s  
+/kaggle/src/script.py:130: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+  DONE mobilenetv2_100__official_leaky__s0: acc=0.9657 bacc=0.9658 macro_f1=0.9650 wall=227.4s
+/kaggle/src/script.py:130: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+  DONE mobilenetv2_100__clustered_clean__s0: acc=0.8578 bacc=0.9322 macro_f1=0.8695 wall=212.6s
+/kaggle/src/script.py:130: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+  DONE mobilenetv2_100__official_leaky__s1: acc=0.9665 bacc=0.9666 macro_f1=0.9662 wall=221.3s
+/kaggle/src/script.py:130: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+  DONE mobilenetv2_100__clustered_clean__s1: acc=0.7454 bacc=0.8965 macro_f1=0.8094 wall=214.0s
+/kaggle/src/script.py:130: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+  DONE mobilenetv2_100__official_leaky__s2: acc=0.9641 bacc=0.9641 macro_f1=0.9636 wall=217.9s
+/kaggle/src/script.py:130: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+  DONE mobilenetv2_100__clustered_clean__s2: acc=0.7815 bacc=0.9059 macro_f1=0.8257 wall=213.6s
+  DONE resnet50__official_leaky__s0: acc=0.9763 bacc=0.9764 macro_f1=0.9762 wall=363.7s
+  DONE resnet50__clustered_clean__s0: acc=0.9300 bacc=0.9486 macro_f1=0.9267 wall=349.1s
+  DONE resnet50__official_leaky__s1: acc=0.9837 bacc=0.9837 macro_f1=0.9836 wall=362.9s
+  DONE resnet50__clustered_clean__s1: acc=0.8865 bacc=0.9518 macro_f1=0.8979 wall=348.9s
+  DONE resnet50__official_leaky__s2: acc=0.9816 bacc=0.9817 macro_f1=0.9817 wall=362.4s
+  DONE resnet50__clustered_clean__s2: acc=0.8649 bacc=0.9430 macro_f1=0.8856 wall=348.6s
+
+=== K3 SUMMARY ===
+            arch          regime  acc_mean  acc_std  f1_mean  f1_std
+mobilenetv2_100 clustered_clean    0.7949   0.0574   0.8349  0.0311
+mobilenetv2_100  official_leaky    0.9655   0.0012   0.9649  0.0013
+       resnet50 clustered_clean    0.8938   0.0332   0.9034  0.0211
+       resnet50  official_leaky    0.9806   0.0038   0.9805  0.0038
+=== K3 CLEANED CACHE & FINISHED ===

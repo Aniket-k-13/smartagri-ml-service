@@ -1,0 +1,54 @@
+{
+  "raw_total": 3058,
+  "raw_corrupt": 0,
+  "raw_md5_dups": 0,
+  "raw_exif_rot": 0,
+  "raw_low_blur_lt15": 0,
+  "raw_dhash_groups": 3049,
+  "raw_dup_cluster_imgs": 16,
+  "raw_class_counts": {
+    "healthy_leaf": 929,
+    "early_leaf_spot": 885,
+    "late_leaf_spot": 689,
+    "nutrition_deficiency": 329,
+    "rust": 226
+  },
+  "presplit_stats": {
+    "total": 10360,
+    "train_n": 7909,
+    "test_n": 2451,
+    "train_dr_n": 6915,
+    "test_dr_n": 2421,
+    "corrupt": 0,
+    "exact_md5_test_in_train": 0,
+    "dihedral_dhash_exact_test_in_train": 0
+  },
+  "model_smoke": {
+    "mobilenetv2_100": {
+      "params_m": 2.23,
+      "sec": 10.53,
+      "onnx": true
+    },
+    "efficientnet_b0": {
+      "params_m": 4.01,
+      "sec": 2.88,
+      "onnx": true
+    },
+    "resnet50": {
+      "params_m": 23.52,
+      "sec": 5.11,
+      "onnx": true
+    },
+    "convnext_tiny": {
+      "params_m": 27.82,
+      "sec": 8.66,
+      "onnx": true
+    },
+    "swin_tiny_patch4_window7_224": {
+      "params_m": 27.52,
+      "sec": 6.15,
+      "onnx": true
+    }
+  },
+  "elapsed_sec": 596.4
+}
