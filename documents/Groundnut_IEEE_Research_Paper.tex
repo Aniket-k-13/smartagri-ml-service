@@ -1,0 +1,206 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+
+\title{Beyond Inflated Accuracy: Exposing Pre-Split Augmentation Leakage, Burst-Shot Duplicates, and Calibration--Latency Tradeoffs in Groundnut Leaf Disease Classification}
+
+\author{
+\IEEEauthorblockN{Aniket Santosh Khandare, Krishna Dinesh Khiraiya, Sairaj Ramesh Khot, Ritesh Vijay Khotale, and Sangita Lade}
+\IEEEauthorblockA{\textit{Department of Computer Engineering, Vishwakarma Institute of Technology}, Pune, India \\
+\{aniket.khandare24, krishna.khiraiya24, sairaj.khot24, ritesh.khotale24, sangita.lade\}@vit.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Deep learning studies on crop leaf disease classification frequently report accuracies above 96\%--98\% while overlooking pre-split augmentation leakage, burst-shot near-duplicates, probability calibration, and edge deployment latency. In this study, we conduct a rigorous, 51-run empirical audit and multi-architecture benchmark centered on an open-access Karnataka groundnut (\emph{Arachis hypogaea}) field dataset (Mendeley DOI: 10.17632/22p2vcbxfk.3). First, programmatic auditing of the 10,360-image pre-split archive demonstrates that 87.4\% of train and 98.8\% of test files carry synthetic \texttt{dr\_} augmentation prefixes, with 44.5\% of official test samples matching same-class training images at ResNet50 cosine similarity $\ge 0.90$. Removing this leakage via embedding-clustered \texttt{StratifiedGroupKFold} causes 3-seed test accuracy to drop by $-17.06$ percentage points on MobileNetV2 (96.55\% to 79.49\%) and $-8.68$ points on ResNet50 (98.06\% to 89.38\%). Second, auditing the 3,058 un-augmented \texttt{Raw\_Data} photographs ($1200\times800$, 5 classes) using 64-bit \texttt{dhash} and ResNet50 embeddings identifies 177 burst-shot near-duplicate images (5.79\%) across 2,941 leaf clusters, eliminating 106 split-leaked samples. On this leak-free benchmark across five pretrained families (3 seeds each), Swin-Tiny achieves the highest accuracy ($92.38\% \pm 0.52\%$, Macro-F1 $94.14\% \pm 0.46\%$), followed by ConvNeXt-Tiny with Focal loss ($91.86\% \pm 0.78\%$ accuracy, lowest raw ECE 0.027), ConvNeXt-Tiny with cross-entropy ($90.35\% \pm 0.57\%$), EfficientNet-B0 ($87.71\% \pm 0.79\%$ at 9.02 ms ONNX CPU latency), MobileNetV2 ($85.97\% \pm 1.36\%$ at 8.91 ms), and ResNet50 ($84.92\% \pm 1.07\%$). ImageNet pretraining adds $+13.04$ and $+8.68$ percentage points over from-scratch training, while confusion matrices and Grad-CAM confirm Early Leaf Spot vs.\ Healthy Leaf as the sole primary clinical bottleneck.
+\end{abstract}
+
+\begin{IEEEkeywords}
+groundnut leaf disease, data leakage, augmentation before splitting, perceptual hashing, Swin Transformer, ConvNeXt, EfficientNet, MobileNetV2, calibration, Grad-CAM, ONNX Runtime
+\end{IEEEkeywords}
+
+\section{Introduction}
+Foliar fungal and nutritional disorders---including early leaf spot (\emph{Cercospora arachidicola}), late leaf spot (\emph{Phaeoisariopsis personata}), and leaf rust (\emph{Puccinia arachidis})---cause severe yield degradation in groundnut (\emph{Arachis hypogaea}), a major oilseed crop for smallholder farmers. Although convolutional neural networks (CNNs) and vision transformers routinely exceed 95\% classification accuracy in published benchmarks \cite{li2021review,suresh2023hybrid}, field deployment inside advisory platforms such as SmartAgri Advisor exposes sharp discrepancies between benchmark metrics and real-farm reliability \cite{krishna2025multi}.
+
+A primary, under-reported cause of this gap is dataset construction hygiene. Public agricultural repositories frequently release pre-augmented folders or burst-shot field photographs without grouping leaf instances prior to train--test partitioning \cite{aishwarya2023groundnut}. When rotated, zoomed, or shifted augmentations of the same physical leaf enter both training and test splits, neural classifiers memorize leaf geometry and background texture rather than pathological lesions. Simultaneously, many recent agricultural studies deploy heavy transformer pipelines without evaluating probability calibration (Expected Calibration Error, ECE) or CPU inference latency required for low-cost rural deployment \cite{suresh2023hybrid,wassan2025legume}.
+
+In this paper, we perform an end-to-end empirical investigation on the Koppal, Karnataka groundnut archive \cite{aishwarya2023groundnut} across 51 controlled training runs on Kaggle T4 GPUs. Our work establishes four concrete contributions: (1) a quantitative forensic audit proving pre-split augmentation leakage across 10,360 images---where MobileNetV2 and ResNet50 lose 17.06 and 8.68 percentage points respectively once embedding-similar siblings are grouped cleanly; (2) a 64-bit \texttt{dhash} plus ResNet50 embedding deduplication pipeline on the 3,058 un-augmented \texttt{Raw\_Data} photos removing 106 leakage risks across 2,941 leaf clusters; (3) a 3-seed benchmark across five diverse pretrained backbones (MobileNetV2, EfficientNet-B0, ResNet50, ConvNeXt-Tiny, and Swin-Tiny) paired with Scratch vs.\ ImageNet, Focal/Weighted-CE loss, Temperature Scaling, and ONNX CPU latency profiling; and (4) per-class error and Grad-CAM interpretability analyses isolating subtle Early Leaf Spot vs.\ Healthy chlorosis as the core diagnostic frontier.
+
+\section{Related Work}
+Comprehensive surveys by Li et al.\ \cite{li2021review} catalog hundreds of CNN leaf classifiers achieving 80\%--99\% within-dataset accuracy, yet emphasize complex field backgrounds and cross-domain drops as unsolved bottlenecks. Demonstrating this gap quantitatively, Krishna et al.\ \cite{krishna2025multi} reported that EfficientNet-B3 achieved 80.19\% on combined web imagery but fell to 73.31\% on in-the-wild PlantDoc frames.
+
+For groundnut specifically, Aishwarya and Reddy \cite{aishwarya2023groundnut} introduced a field dataset from Koppal, Karnataka containing both raw photographs and expanded pre-processed folders. Leveraging groundnut imagery, Suresh and Seetharaman \cite{suresh2023hybrid} proposed a hybrid optimization framework (GLD-HML) reporting 96.50\% with Swin Transformer over ResNet and Inception-v3, Qureshi \cite{qureshi2024gnut} integrated ResNet50+DenseNet121 with few-shot learning (GNut) for imbalanced classes, and Wassan et al.\ \cite{wassan2025legume} evaluated custom CNN severity grading on 3,058 images. Related crop studies---including ConvNeXt improvements on soybean \cite{wu2023convnext}, hybrid CNN-GNN attention \cite{jahin2025hybrid}, Squeeze-and-Excitation CNNs on chilli \cite{naik2022chilli}, Mask R-CNN lesion segmentation \cite{leite2024cercospora}, and weather/soil recommendation pipelines \cite{afzal2025soil,ganorkar2025crop}---predominantly report top-line accuracy on fixed or pre-augmented splits. Unlike prior work, we audit the groundnut dataset files directly, isolate the true magnitude of pre-split augmentation leakage, and jointly optimize accuracy, calibration, and ONNX CPU inference speed.
+
+\section{Dataset Hygiene \& Leakage Audits}
+\subsection{Audit 1: Pre-Split Augmentation Leakage ($N=10{,}360$)}
+The Mendeley groundnut v3 archive \cite{aishwarya2023groundnut} bundles two separate folder hierarchies: \texttt{Groundnut\_Leaf\_dataset} (10,360 resized $256\times256$ RGB images across 6 classes including \texttt{early\_rust\_1}, partitioned into 7,909 train and 2,451 test files; 1 hidden \texttt{.jpg} non-image entry in \texttt{train/early\_rust\_1}) and \texttt{Raw\_Data} (3,058 un-augmented $1200\times800$ images across 5 classes). Inspecting filenames and \texttt{Metadata.xlsx} in the 10,360-image archive revealed that 6,915 of 7,909 train files (87.4\%) and 2,421 of 2,451 test files (98.8\%) carry \texttt{dr\_} prefixes characteristic of Keras \texttt{ImageDataGenerator} augmentation applied prior to splitting.
+
+Because continuous random zoom, shift, and rotation evade exact byte/pixel hashes (0 exact MD5 or dihedral \texttt{dhash} matches across splits), we extracted L2-normalized ImageNet-pretrained ResNet50 embeddings across all 10,360 images and computed nearest-neighbor cosine similarity from every official test image ($n=2{,}451$) to same-class training images. Results confirm widespread cross-split overlap: mean nearest-neighbor similarity is 0.887 (median 0.887, 90th percentile 0.955), with 70.7\% of test images $\ge 0.85$, 44.5\% $\ge 0.90$, and 32.0\% $\ge 0.93$. As shown in Fig.~\ref{fig:k3pairs}, test images \texttt{dr\_4\_5711.jpg}, \texttt{dr\_4\_9147.jpg}, and \texttt{dr\_4\_5534.jpg} ($\cos=0.972$--$0.973$) are augmented reflections/rotations of the exact leaves in training.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{kaggle_outputs/k3/k3_nn_leakage_pairs.png}
+\caption{Nearest-neighbor ResNet50 embedding matches between official pre-split 10k test images (top) and same-class training images (bottom), confirming rotated/zoomed augmented copies of identical leaves across splits.}
+\label{fig:k3pairs}
+\end{figure*}
+
+To quantify how severely this leakage inflates performance, we trained MobileNetV2 and ResNet50 (3 seeds each, 12 epochs) under two regimes: (i) the official pre-split 7,909/2,451 partition (with 15\% val carved from train), and (ii) a leak-free 5-fold \texttt{StratifiedGroupKFold} split after within-class connected-component clustering at $\cos \ge 0.94$ (4,149 leaf groups). As shown in Table~\ref{tab:leak} and Fig.~\ref{fig:pareto}(a), removing pre-split leakage reduces MobileNetV2 test accuracy by $-17.06$ percentage points (96.55\% to 79.49\%) and ResNet50 by $-8.68$ points (98.06\% to 89.38\%).
+
+\begin{table}[t]
+\centering
+\caption{Pre-Split 10k Archive Leakage Ablation (6 Classes, 3 Seeds)}
+\label{tab:leak}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Split Regime & Acc (\%) & F1 (\%) & Drop (pp) \\
+\midrule
+MobileNetV2 & Official Leaky (\texttt{dr\_}) & $96.55 \pm 0.12$ & $96.49 \pm 0.13$ & --- \\
+MobileNetV2 & Clustered Clean ($\ge 0.94$) & $79.49 \pm 5.74$ & $83.49 \pm 3.11$ & \textbf{-17.06} \\
+ResNet50 & Official Leaky (\texttt{dr\_}) & $98.06 \pm 0.38$ & $98.05 \pm 0.38$ & --- \\
+ResNet50 & Clustered Clean ($\ge 0.94$) & $89.38 \pm 3.32$ & $90.34 \pm 2.11$ & \textbf{-8.68} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{ieee_final_figs/fig_leakage_pareto_1col.png}
+\caption{(a) Accuracy collapse on the 10k archive once pre-split augmented siblings are grouped cleanly; (b) accuracy vs.\ ONNX CPU forward latency Pareto frontier on cleaned \texttt{Raw\_Data}.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Audit 2: \texttt{Raw\_Data} Integrity \& Burst Deduplication ($N=3{,}058$)}
+Auditing the 3,058 un-augmented \texttt{Raw\_Data} photos found 0 corrupt images, 0 non-zero EXIF orientation bugs, 0 exact MD5 duplicates, and 100\% uniform $1200\times800$ resolution (median Laplacian blur variance $1{,}066.6$; $\min > 15$). However, \texttt{Raw\_Data} exhibits a 4.11:1 class imbalance: Healthy Leaf (929), Early Leaf Spot (885), Late Leaf Spot (689), Nutrition Deficiency (329), and Rust (226). Moreover, combining 64-bit perceptual difference hashing ($\texttt{dhash} \le 4$) with within-class ResNet50 embedding clustering ($\cos \ge 0.955$) grouped 177 near-duplicate burst shots (5.79\% of \texttt{Raw\_Data}) into shared leaf clusters (2,941 total groups, max cluster size 14). As illustrated in Fig.~\ref{fig:dups}, these clusters capture handheld burst sequences of identical diseased leaves. Under a naive image-level 70/15/15 split, 106 cluster images leaked across partitions; we instead apply \texttt{StratifiedGroupKFold} (7 folds: 5 train / 1 val / 1 test), creating a strictly leak-free split of 2,174 train, 442 val, and 442 test images.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{kaggle_outputs/k2/k2_dup_clusters.png}
+\caption{Representative burst-shot duplicate clusters in \texttt{Raw\_Data} caught by $\texttt{dhash} \le 4$ or ResNet50 $\cos \ge 0.955$ (e.g., cluster \texttt{g2265} showing identical Late Leaf Spot lesions).}
+\label{fig:dups}
+\end{figure*}
+
+\section{Experimental Protocol}
+All experiments ran on Kaggle Tesla T4 GPUs (15.64 GB VRAM, PyTorch 2.11, \texttt{timm} 1.0.30) with mixed-precision fp16 and gradient clipping (norm $\le 1.0$ after \texttt{scaler.unscale\_}). We benchmarked five diverse pretrained families on the cleaned \texttt{Raw\_Data} split across 3 random seeds (0, 1, 2): MobileNetV2 (\texttt{mobilenetv2\_100}, 2.23M params \cite{sandler2018mobilenetv2}), EfficientNet-B0 (4.01M), ResNet50 (23.52M), ConvNeXt-Tiny (27.82M), and hierarchical Swin-Tiny (\texttt{swin\_tiny\_patch4\_window7\_224}, 27.52M). Images were cached at 256px short side and augmented during training with \texttt{RandomResizedCrop} ($224\times224$, scale 0.5--1.0), flips, $\pm20^{\circ}$ rotation, and color jitter. Models trained for 15 epochs (20 epochs from scratch) with AdamW (weight decay 0.05), 1-epoch linear warmup, cosine decay, differential head LR ($10\times$ body LR: $3\times10^{-4}$ CNNs, $10^{-4}$ ConvNeXt/Swin, $10^{-3}$ scratch), and early stopping on validation Macro-F1 (patience 6).
+
+Beyond baseline cross-entropy (CE), we evaluated class-weighted CE (WCE) and Focal loss ($\gamma=2.0$) on MobileNetV2 and ConvNeXt-Tiny, post-hoc Temperature Scaling fitted exclusively on validation logits to evaluate Expected Calibration Error (ECE), border-only vs.\ center-only occlusion tests (occluding the central 60\% vs.\ outer 20\% border), ONNX Runtime CPU forward latency (opset 17, batch 1, 50 runs), and Grad-CAM visual attribution.
+
+\section{Results \& Discussion}
+\subsection{Five-Architecture Benchmark \& Edge Tradeoffs}
+Table~\ref{tab:bench} and Fig.~\ref{fig:comp} present the 3-seed mean $\pm$ standard deviation metrics across all five pretrained architectures on cleaned \texttt{Raw\_Data}. Swin-Tiny achieved the highest overall classification performance ($92.38\% \pm 0.52\%$ accuracy, $94.14\% \pm 0.46\%$ Macro-F1, 0.9906 macro ROC-AUC), closely matched by ConvNeXt-Tiny trained with Focal loss ($91.86\% \pm 0.78\%$ accuracy, $93.76\% \pm 0.75\%$ Macro-F1, 0.9892 AUC). Among lightweight models, EfficientNet-B0 outperformed both MobileNetV2 ($+1.74$ pp accuracy, $+2.05$ pp F1) and ResNet50 ($+2.79$ pp accuracy) while exporting to just 15.29 MB with 9.02 ms ONNX CPU forward latency---nearly $13\times$ faster than Swin-Tiny (116.38 ms, 107.58 MB). Standard ResNet50 trailed every other pretrained family (84.92\%).
+
+\begin{table*}[t]
+\centering
+\caption{5-Pretrained-Model Benchmark on Cleaned \texttt{Raw\_Data} (3 Seeds, Mean $\pm$ Std)}
+\label{tab:bench}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Model (Loss) & Params & Acc (\%) & Macro-F1 (\%) & Bal.\ Acc (\%) & AUC & ECE $\rightarrow$ ECE-T & ONNX (MB / ms) \\
+\midrule
+MobileNetV2 (CE) & 2.23M & $85.97 \pm 1.36$ & $87.75 \pm 0.93$ & 88.07 & 0.979 & $0.069 \rightarrow 0.044$ & 8.48 / 8.91 \\
+EfficientNet-B0 (CE) & 4.01M & $87.71 \pm 0.79$ & $89.80 \pm 0.87$ & 89.96 & 0.984 & $0.085 \rightarrow 0.040$ & 15.29 / 9.02 \\
+ResNet50 (CE) & 23.52M & $84.92 \pm 1.07$ & $86.00 \pm 1.73$ & 86.65 & 0.976 & $0.054 \rightarrow 0.030$ & 89.64 / 38.27 \\
+ConvNeXt-Tiny (CE) & 27.82M & $90.35 \pm 0.57$ & $92.00 \pm 0.30$ & 92.10 & 0.987 & $0.077 \rightarrow 0.030$ & 106.21 / 55.58 \\
+ConvNeXt-Tiny (Focal) & 27.82M & $91.86 \pm 0.78$ & $93.76 \pm 0.75$ & 93.84 & 0.989 & $\mathbf{0.027} \rightarrow 0.028$ & 106.21 / 55.58 \\
+Swin-Tiny (CE) & 27.52M & $\mathbf{92.38 \pm 0.52}$ & $\mathbf{94.14 \pm 0.46}$ & \textbf{93.96} & \textbf{0.991} & $0.047 \rightarrow 0.031$ & 107.58 / 116.38 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{kaggle_outputs/k2/k2_model_comparison.png}
+\caption{(a) 3-seed mean accuracy and Macro-F1 across the 5 pretrained backbones on cleaned \texttt{Raw\_Data}; (b) validation Macro-F1 convergence trajectories (seed 0).}
+\label{fig:comp}
+\end{figure*}
+
+\subsection{Pretraining, Imbalance, Split \& Occlusion Ablations}
+Table~\ref{tab:abl} summarizes our controlled ablations. First, ImageNet transfer learning is indispensable on 2,174 field training samples: pretraining boosts MobileNetV2 from 72.93\% to 85.97\% ($+13.04$ pp) and ResNet50 from 76.24\% to 84.92\% ($+8.68$ pp). Second, Focal loss improves ConvNeXt-Tiny ($+1.51$ pp accuracy, $+1.76$ pp F1) and delivers natively calibrated probabilities (ECE 0.027 without post-hoc scaling, whereas CE-trained models require Temperature Scaling to drop from 0.069--0.085 down to 0.030--0.044). Conversely, WCE and Focal loss slightly lowered MobileNetV2 accuracy (84.77\% and 84.16\%), showing higher-capacity ConvNeXt features better exploit hard-example weighting. Third, on \texttt{Raw\_Data} (only 5.79\% burst duplicates), the naive random split scores similarly to the cleaned group split (91.46\% vs.\ 90.35\% on ConvNeXt-Tiny; 85.28\% vs.\ 85.97\% on MobileNetV2)---confirming that catastrophic leakage on this dataset stems primarily from the 10k \texttt{dr\_} pre-augmentation pipeline rather than raw burst duplicates alone. Fourth, masking the central 60\% leaves border-only accuracy at 72.6\%--89.8% (vs.\ 80.8\%--88.5\% center-only), reflecting dense field canopies where infected leaves frequently extend to frame edges.
+
+\begin{table}[t]
+\centering
+\caption{Controlled Ablations on \texttt{Raw\_Data} (3-Seed Mean $\pm$ Std)}
+\label{tab:abl}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Ablation Study & Acc (\%) & F1 (\%) & ECE$\rightarrow$T & Bdr/Ctr (\%) \\
+\midrule
+MobileNetV2 Scratch (20ep) & $72.93 \pm 2.27$ & $73.26 \pm 2.16$ & .049$\rightarrow$.050 & 53.7 / 61.9 \\
+ResNet50 Scratch (20ep) & $76.24 \pm 0.82$ & $77.76 \pm 1.11$ & .056$\rightarrow$.050 & 56.7 / 77.7 \\
+MobileNetV2 Weighted CE & $84.77 \pm 1.02$ & $86.41 \pm 1.08$ & .078$\rightarrow$.036 & 79.7 / 82.4 \\
+MobileNetV2 Focal ($\gamma=2$) & $84.16 \pm 1.04$ & $86.17 \pm 0.66$ & .031$\rightarrow$.030 & 79.0 / 79.4 \\
+ConvNeXt-T Weighted CE & $89.74 \pm 2.52$ & $92.09 \pm 1.61$ & .073$\rightarrow$.031 & 86.3 / 87.2 \\
+ConvNeXt-T Naive Split & $91.46 \pm 0.74$ & $92.33 \pm 0.54$ & .073$\rightarrow$.035 & 86.3 / 88.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-Class Error Analysis \& Grad-CAM Interpretability}
+Fig.~\ref{fig:cm} and Table~\ref{tab:cls} expose the exact biological structure of errors on the 442-image test set. Despite the 4.11:1 dataset imbalance, all top models achieve 94\%--99.5\% F1 on Late Leaf Spot, Nutrition Deficiency, and minority Rust (28 test samples). Nearly every error across all architectures occurs strictly along the Early Leaf Spot (ELS) vs.\ Healthy Leaf (HLT) boundary: ResNet50 misclassifies 40/140 ELS leaves (29\%) as healthy, MobileNetV2 misclassifies 29/140 (21%), whereas ConvNeXt-Tiny and Swin-Tiny reduce this miss rate to 16 (11\%) and 18 (13%), raising ELS F1 from 77.9\% (MobileNetV2) to 88.2\% (Swin-Tiny).
+
+\begin{table}[t]
+\centering
+\caption{3-Seed Per-Class Precision / Recall / F1 (\%) on Cleaned \texttt{Raw\_Data}}
+\label{tab:cls}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Class ($n$) & MobileNetV2 (CE) & ConvNeXt-T (Focal) & Swin-Tiny (CE) \\
+\midrule
+Early Leaf Spot (140) & 82.8 / 73.6 / 77.9 & 91.0 / 83.3 / 87.0 & 90.5 / 86.0 / 88.2 \\
+Healthy Leaf (128) & 78.2 / 87.0 / 82.4 & 84.6 / 91.7 / 88.0 & 86.1 / 91.9 / 88.9 \\
+Late Leaf Spot (98) & 97.6 / 98.0 / 97.8 & 99.3 / 99.7 / 99.5 & 100 / 99.0 / 99.5 \\
+Nutrition Defic.\ (48) & 92.6 / 93.8 / 93.1 & 96.8 / 99.3 / 98.0 & 96.6 / 96.5 / 96.5 \\
+Rust (28) & 87.2 / 88.1 / 87.6 & 97.6 / 95.2 / 96.4 & 98.8 / 96.4 / 97.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{kaggle_outputs/k2/k2_cm_5models.png}
+\caption{Seed-0 test confusion matrices ($N=442$) across all 5 pretrained families on cleaned \texttt{Raw\_Data}. Late Leaf Spot, Nutrition Deficiency, and Rust separate cleanly; nearly all errors sit between Early Leaf Spot (ELS) and Healthy (HLT).}
+\label{fig:cm}
+\end{figure*}
+
+Fig.~\ref{fig:cam} visualizes Grad-CAM attributions from ConvNeXt-Tiny. On true positives (top row), heatmaps localize necrotic late-leaf-spot and rust pustules accurately; on failures (bottom row), misclassifications arise from subtle chlorotic spots on dense canopy shots (bottom-right) or sunlit specular leaf glare misread as early chlorosis.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{kaggle_outputs/k2/k2_gradcam.png}
+\caption{ConvNeXt-Tiny Grad-CAM overlays: top row shows confident lesion localization across classes; bottom row reveals overconfident confusion between Healthy and subtle Early Leaf Spot symptoms.}
+\label{fig:cam}
+\end{figure*}
+
+\section{Deployment Context \& Limitations}
+Within the deployed SmartAgri Advisor microservice (FastAPI + Django REST + React + Flutter), these results directly inform production model selection. Unlike our earlier multi-crop baseline---which exported MobileNetV2 (8.74 MiB, 32.17 ms end-to-end CPU latency including PIL JPEG decoding, paired with OpenWeatherMap 24h rain gating at $\text{pop} > 0.60$ and soil $N < 40$ / $\text{pH} \in [6.0, 7.5]$ dosage scaling)---upgrading the server-side CPU model to EfficientNet-B0 delivers $+1.74$ pp accuracy and $+2.05$ pp F1 at virtually identical ONNX forward latency (9.02 ms vs.\ 8.91 ms, 15.29 MB), while ConvNeXt-Tiny + Focal raises Macro-F1 to 93.76\% with strong raw calibration (0.027 ECE) at 55.58 ms CPU forward time. Consistent with our prior soybean hygiene finding (where two classes with 100\% black-felt calibration cards inflated F1 to 1.00/0.90 and had to be dropped), deploying calibrated models alongside survey-officer human review prevents overconfident ELS errors shown in Fig.~\ref{fig:cam}.
+
+Two limitations remain for future work: first, \texttt{Raw\_Data} excludes the sixth \texttt{early\_rust} class present only in the pre-augmented 10k archive and reflects one geographic district (Koppal, Karnataka); second, cross-regional evaluation against independent groundnut datasets (e.g., West Bengal Mendeley \texttt{x6x5jkk873}) is required to verify out-of-distribution generalization.
+
+\section{Conclusion}
+This paper demonstrates that benchmark reliability in plant disease classification depends as heavily on dataset partitioning integrity as on neural architecture choice. By auditing the 10,360-image Karnataka groundnut release, we exposed 98.8\% test-split \texttt{dr\_} augmentation leakage that artificially inflates MobileNetV2 by $+17.06$ pp and ResNet50 by $+8.68$ pp. Across 39 leak-free \texttt{Raw\_Data} experiments deduplicated via perceptual hashing and ResNet50 embeddings, Swin-Tiny (92.38\% accuracy, 94.14\% F1) and ConvNeXt-Tiny + Focal (91.86\% accuracy, 0.027 ECE) establish top accuracy and calibration, while EfficientNet-B0 (87.71\% accuracy, 9.02 ms ONNX CPU latency) provides the strongest edge deployment tradeoff.
+
+\begin{thebibliography}{13}
+\bibitem{li2021review} L. Li, S. Zhang, and B. Wang, ``Plant disease detection and classification by deep learning---a review,'' \emph{IEEE Access}, vol. 9, pp. 56683--56698, 2021, doi: 10.1109/ACCESS.2021.3069646.
+\bibitem{krishna2025multi} Krishna et al., ``Plant leaf disease detection using deep learning: A multi-dataset approach,'' \emph{J}, vol. 8, no. 1, art. 4, MDPI, 2025.
+\bibitem{aishwarya2023groundnut} M. P. Aishwarya and A. P. Reddy, ``Dataset of groundnut plant leaf images for classification and detection,'' \emph{Data in Brief}, vol. 48, p. 109185, 2023, doi: 10.1016/j.dib.2023.109185. Dataset: Mendeley Data v3, doi: 10.17632/22p2vcbxfk.3.
+\bibitem{wu2023convnext} Q. Wu et al., ``A classification method for soybean leaf diseases based on an improved ConvNeXt model,'' \emph{Scientific Reports}, vol. 13, 2023, doi: 10.1038/s41598-023-46492-3.
+\bibitem{qureshi2024gnut} I. Qureshi, ``Integrating few-shot learning and multimodal image enhancement in GNut: A novel approach to groundnut leaf disease detection,'' \emph{Computers}, vol. 13, no. 12, art. 306, MDPI, 2024, doi: 10.3390/computers13120306.
+\bibitem{suresh2023hybrid} Suresh and K. Seetharaman, ``Real-time automatic detection and classification of groundnut leaf disease using hybrid machine learning techniques,'' \emph{Multimedia Tools and Applications}, 2023.
+\bibitem{wassan2025legume} S. Wassan, O. H. Cho, and S. A. AlQahtani, ``Automated detection of groundnut plant leaf diseases using convolutional neural networks,'' \emph{Legume Research}, art. LRF-814, 2025.
+\bibitem{sandler2018mobilenetv2} M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L. Chen, ``MobileNetV2: Inverted residuals and linear bottlenecks,'' in \emph{Proc. IEEE/CVF CVPR}, 2018, pp. 4510--4520.
+\bibitem{jahin2025hybrid} M. A. Jahin, S. Soudeep, M. F. Mridha, M. J. Hossen, and N. Dey, ``Soybean disease detection via interpretable hybrid CNN-GNN: Integrating MobileNetV2 and GraphSAGE with cross-modal attention,'' \emph{arXiv:2503.01284}, 2025.
+\bibitem{naik2022chilli} B. N. Naik, R. Malmathanraj, and P. Palanisamy, ``Detection and classification of chilli leaf disease using a squeeze-and-excitation-based CNN model,'' \emph{Ecological Informatics}, 2022, ScienceDirect PII: S1574954122001121.
+\bibitem{leite2024cercospora} D. V. Leite, A. V. de Brito, G. G. Faccioli, and G. H. S. Vieira, ``Deep learning models for detection and severity assessment of Cercospora leaf spot in chili peppers under natural conditions,'' \emph{PMC12251717}, 2024.
+\bibitem{afzal2025soil} H. Afzal et al., ``Incorporating soil information with machine learning for crop recommendation to improve agricultural output,'' \emph{Scientific Reports}, 2025, doi: 10.1038/s41598-025-88676-z.
+\bibitem{ganorkar2025crop} S. S. Ganorkar, N. Deshmukh, A. Bihone, P. Chandankhede, and N. Tembhurne, ``Crop recommendation using machine learning based on soil, weather,'' \emph{IJRASET}, vol. 13, no. 4, 2025.
+\end{thebibliography}
+
+\end{document}
