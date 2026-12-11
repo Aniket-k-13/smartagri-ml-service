@@ -150,7 +150,7 @@ export default function CropsPage() {
                         <div style={{ color: "var(--soil)", fontSize: 12 }}>{crop.scientific_name}</div>
                       )}
                     </td>
-                    <td style={{ textTransform: "capitalize" }}>{crop.category.replace("_", " ")}</td>
+                    <td style={{ textTransform: "capitalize" }}>{crop.category?.replace("_", " ") ?? "-"}</td>
                     <td style={{ textTransform: "capitalize" }}>{crop.season}</td>
                     <td>
                       <span className={`badge ${crop.is_active ? "badge-active" : "badge-planned"}`}>

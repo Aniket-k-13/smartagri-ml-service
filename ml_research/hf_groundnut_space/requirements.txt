@@ -1,0 +1,8 @@
+torch
+torchvision
+timm>=1.0.0
+pillow
+numpy
+matplotlib
+gradio
+spaces

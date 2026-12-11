@@ -103,9 +103,9 @@ export default function ProductsPage() {
                     <td>
                       <strong>{p.name}</strong>
                     </td>
-                    <td style={{ textTransform: "capitalize" }}>{p.product_type.replace("_", " ")}</td>
+                    <td style={{ textTransform: "capitalize" }}>{p.product_type?.replace("_", " ") ?? "-"}</td>
                     <td>{p.manufacturer || "\u2014"}</td>
-                    <td className="mono">{p.unit_of_measure}</td>
+                    <td className="mono">{p.unit_of_measure || p.unit || "-"}</td>
                     <td>
                       <div className="row-actions">
                         <button className="link-btn" onClick={() => openEdit(p)}>

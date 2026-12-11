@@ -1,0 +1,18 @@
+{
+  "id": "nile9641/groundnut-5arch-bench-v2",
+  "title": "Groundnut 5Arch Bench V2",
+  "code_file": "k2_benchmark.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "nile9641/groundnut-leaf-v3-mendeley"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
