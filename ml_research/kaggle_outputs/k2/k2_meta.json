@@ -1,0 +1,10 @@
+{
+  "raw_total": 3058,
+  "unique_groups": 2941,
+  "dup_cluster_imgs": 177,
+  "cos_thr_used": 0.955,
+  "naive_split_leaked_cluster_imgs": 106,
+  "best_cnn_gradcam": "convnext_tiny",
+  "total_runs": 39,
+  "total_elapsed_sec": 7539.1
+}

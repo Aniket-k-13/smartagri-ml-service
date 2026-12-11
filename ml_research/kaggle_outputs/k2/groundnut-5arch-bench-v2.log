@@ -1,0 +1,788 @@
+[{"stream_name":"stdout","time":28.976932029,"data":"Found Raw_Data: /kaggle/input/datasets/nile9641/groundnut-leaf-v3-mendeley/Dataset of groundnut plant leaf images for classification and detection/Raw_Data\n"}
+,{"stream_name":"stdout","time":30.079728003,"data":"=== [1] Caching 3058 Raw_Data images to local SSD ===\n"}
+,{"stream_name":"stdout","time":71.651217742,"data":"=== [2] Extracting ResNet50 embeddings for burst near-duplicate clustering ===\n"}
+,{"stream_name":"stderr","time":72.327888505,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":72.500028451,"data":"\n"}
+,{"stream_name":"stderr","time":73.375424888,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B /  102MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \n"}
+,{"stream_name":"stderr","time":73.476263077,"data":"\rmodel.safetensors: reconstructing file:   3%|2         | 2.81MB /  102MB            \u001b[A\rmodel.safetensors: downloading bytes: #         | 10.7MB            \n"}
+,{"stream_name":"stderr","time":74.079025892,"data":"\rmodel.safetensors: reconstructing file:   4%|4         | 4.27MB /  102MB,  276kB/s  \u001b[A\rmodel.safetensors: downloading bytes: ##2       | 23.5MB, 1.06MB/s  \rmodel.safetensors: downloading bytes: ###1      | 31.8MB, 2.30MB/s  \rmodel.safetensors: downloading bytes: ####5     | 46.7MB, 3.50MB/s  \rmodel.safetensors: downloading bytes: #####9    | 61.1MB, 4.84MB/s  \n"}
+,{"stream_name":"stderr","time":74.179900887,"data":"\rmodel.safetensors: reconstructing file:  19%|#9        | 19.6MB /  102MB,  416kB/s  \u001b[A\rmodel.safetensors: downloading bytes: #######6  | 78.2MB, 5.77MB/s  \n"}
+,{"stream_name":"stderr","time":74.281105621,"data":"\rmodel.safetensors: reconstructing file:  32%|###2      | 33.1MB /  102MB, 1.87MB/s  \u001b[A\rmodel.safetensors: downloading bytes: #########1| 93.7MB, 7.36MB/s  \n"}
+,{"stream_name":"stderr","time":74.365513174,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  102MB /  102MB, 3.15MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ##########| 96.2MB, 8.93MB/s  \rmodel.safetensors: downloading bytes: ##########| 96.2MB, 8.93MB/s  \n"}
+,{"stream_name":"stderr","time":74.365801316,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  102MB /  102MB, 9.76MB/s  \n"}
+,{"stream_name":"stdout","time":84.720102365,"data":"  Clustering check cos_thr=0.955 -\u003e groups=2941, max_cluster=14, dup_imgs=177\n"}
+,{"stream_name":"stdout","time":86.09209316,"data":"Audit: total=3058 unique_groups=2941 imgs_in_dup_clusters=177 (5.79%), naive_split_leaked_cluster_imgs=106\n"}
+,{"stream_name":"stdout","time":87.088475645,"data":"\n"}
+,{"stream_name":"stdout","time":87.088530617,"data":"=== [3] Running 5-Pretrained-Model Benchmark (3 seeds each) + Ablations ===\n"}
+,{"stream_name":"stderr","time":87.379076931,"data":"\n"}
+,{"stream_name":"stderr","time":88.103854269,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B / 14.2MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \rmodel.safetensors: downloading bytes: 1         |  202kB            \rmodel.safetensors: downloading bytes: #########5| 13.5MB, 20.0kB/s  \n"}
+,{"stream_name":"stderr","time":88.104525928,"data":"\rmodel.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB            \u001b[A\rmodel.safetensors: downloading bytes: ##########| 13.5MB, 1.33MB/s  \rmodel.safetensors: downloading bytes: ##########| 13.5MB, 1.33MB/s  \n"}
+,{"stream_name":"stderr","time":88.104703493,"data":"\rmodel.safetensors: reconstructing file: 100%|##########| 14.2MB / 14.2MB, 1.38MB/s  \n"}
+,{"stream_name":"stderr","time":93.566993163,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":93.567087759,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":101.929153339,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep01 loss=2.2719 val_acc=0.7036 val_f1=0.7006\n"}
+,{"stream_name":"stdout","time":110.882969481,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep02 loss=0.9154 val_acc=0.7557 val_f1=0.7704\n"}
+,{"stream_name":"stdout","time":119.811927382,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep03 loss=0.6520 val_acc=0.7783 val_f1=0.7972\n"}
+,{"stream_name":"stdout","time":128.666279471,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep04 loss=0.5205 val_acc=0.8054 val_f1=0.8276\n"}
+,{"stream_name":"stdout","time":137.586371888,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep05 loss=0.5031 val_acc=0.8032 val_f1=0.8312\n"}
+,{"stream_name":"stdout","time":146.451022401,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep06 loss=0.3838 val_acc=0.8190 val_f1=0.8295\n"}
+,{"stream_name":"stdout","time":155.175691672,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep07 loss=0.3283 val_acc=0.8371 val_f1=0.8479\n"}
+,{"stream_name":"stdout","time":163.928962491,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep08 loss=0.2873 val_acc=0.8303 val_f1=0.8372\n"}
+,{"stream_name":"stdout","time":172.709057089,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep09 loss=0.2266 val_acc=0.8258 val_f1=0.8476\n"}
+,{"stream_name":"stdout","time":181.435104861,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep10 loss=0.2049 val_acc=0.8507 val_f1=0.8648\n"}
+,{"stream_name":"stdout","time":190.278493646,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep11 loss=0.1774 val_acc=0.8439 val_f1=0.8592\n"}
+,{"stream_name":"stdout","time":199.123858507,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep12 loss=0.1606 val_acc=0.8439 val_f1=0.8597\n"}
+,{"stream_name":"stdout","time":207.829981344,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep13 loss=0.1457 val_acc=0.8484 val_f1=0.8667\n"}
+,{"stream_name":"stdout","time":216.766815003,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep14 loss=0.1452 val_acc=0.8439 val_f1=0.8590\n"}
+,{"stream_name":"stdout","time":225.667308287,"data":"  [mobilenetv2_100__clean__pre__ce__s0] ep15 loss=0.1325 val_acc=0.8462 val_f1=0.8581\n"}
+,{"stream_name":"stderr","time":229.546499759,"data":"/kaggle/src/script.py:382: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":229.546529643,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stdout","time":231.118713643,"data":"DONE mobilenetv2_100__clean__pre__ce__s0: test_acc=0.8733 f1=0.8883 ece=0.057-\u003e0.033 border_acc=0.776 wall=144.0s\n"}
+,{"stream_name":"stderr","time":232.285618731,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":232.285672533,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":240.766531033,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep01 loss=2.0351 val_acc=0.6561 val_f1=0.6362\n"}
+,{"stream_name":"stdout","time":249.930564163,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep02 loss=0.9441 val_acc=0.7104 val_f1=0.7237\n"}
+,{"stream_name":"stdout","time":259.085126199,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep03 loss=0.6980 val_acc=0.7896 val_f1=0.8136\n"}
+,{"stream_name":"stdout","time":268.184403046,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep04 loss=0.5209 val_acc=0.7919 val_f1=0.8083\n"}
+,{"stream_name":"stdout","time":277.253546044,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep05 loss=0.3819 val_acc=0.8281 val_f1=0.8472\n"}
+,{"stream_name":"stdout","time":286.336627011,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep06 loss=0.3974 val_acc=0.8462 val_f1=0.8564\n"}
+,{"stream_name":"stdout","time":295.501715004,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep07 loss=0.3467 val_acc=0.8077 val_f1=0.8269\n"}
+,{"stream_name":"stdout","time":304.617305872,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep08 loss=0.2723 val_acc=0.8348 val_f1=0.8472\n"}
+,{"stream_name":"stdout","time":313.693177813,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep09 loss=0.2267 val_acc=0.8371 val_f1=0.8577\n"}
+,{"stream_name":"stdout","time":322.859995303,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep10 loss=0.1935 val_acc=0.8484 val_f1=0.8613\n"}
+,{"stream_name":"stdout","time":331.853593738,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep11 loss=0.1868 val_acc=0.8597 val_f1=0.8831\n"}
+,{"stream_name":"stdout","time":340.795813468,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep12 loss=0.1579 val_acc=0.8665 val_f1=0.8897\n"}
+,{"stream_name":"stdout","time":349.907423988,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep13 loss=0.1528 val_acc=0.8710 val_f1=0.8904\n"}
+,{"stream_name":"stdout","time":359.080802805,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep14 loss=0.1546 val_acc=0.8643 val_f1=0.8849\n"}
+,{"stream_name":"stdout","time":368.227762645,"data":"  [mobilenetv2_100__clean__pre__ce__s1] ep15 loss=0.1521 val_acc=0.8643 val_f1=0.8847\n"}
+,{"stream_name":"stdout","time":372.101715655,"data":"DONE mobilenetv2_100__clean__pre__ce__s1: test_acc=0.8597 f1=0.8719 ece=0.078-\u003e0.048 border_acc=0.790 wall=140.9s\n"}
+,{"stream_name":"stderr","time":373.239616706,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":373.239655305,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":381.627752966,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep01 loss=2.1060 val_acc=0.7127 val_f1=0.7080\n"}
+,{"stream_name":"stdout","time":390.765110186,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep02 loss=0.9519 val_acc=0.7986 val_f1=0.8004\n"}
+,{"stream_name":"stdout","time":399.793100148,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep03 loss=0.6368 val_acc=0.8032 val_f1=0.8046\n"}
+,{"stream_name":"stdout","time":408.966698594,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep04 loss=0.5155 val_acc=0.7851 val_f1=0.7714\n"}
+,{"stream_name":"stdout","time":417.976849625,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep05 loss=0.4196 val_acc=0.8258 val_f1=0.8265\n"}
+,{"stream_name":"stdout","time":427.096108609,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep06 loss=0.3559 val_acc=0.8507 val_f1=0.8546\n"}
+,{"stream_name":"stdout","time":436.235125678,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep07 loss=0.3456 val_acc=0.8348 val_f1=0.8513\n"}
+,{"stream_name":"stdout","time":445.281658299,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep08 loss=0.2732 val_acc=0.8394 val_f1=0.8457\n"}
+,{"stream_name":"stdout","time":454.257687219,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep09 loss=0.2306 val_acc=0.8484 val_f1=0.8652\n"}
+,{"stream_name":"stdout","time":463.151128505,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep10 loss=0.1850 val_acc=0.8643 val_f1=0.8815\n"}
+,{"stream_name":"stdout","time":472.250029158,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep11 loss=0.1897 val_acc=0.8733 val_f1=0.8900\n"}
+,{"stream_name":"stdout","time":481.249721615,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep12 loss=0.1576 val_acc=0.8665 val_f1=0.8817\n"}
+,{"stream_name":"stdout","time":490.231384865,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep13 loss=0.1688 val_acc=0.8597 val_f1=0.8766\n"}
+,{"stream_name":"stdout","time":499.243813884,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep14 loss=0.1587 val_acc=0.8665 val_f1=0.8837\n"}
+,{"stream_name":"stdout","time":508.152706761,"data":"  [mobilenetv2_100__clean__pre__ce__s2] ep15 loss=0.1626 val_acc=0.8643 val_f1=0.8794\n"}
+,{"stream_name":"stdout","time":512.073227379,"data":"DONE mobilenetv2_100__clean__pre__ce__s2: test_acc=0.8462 f1=0.8724 ece=0.072-\u003e0.050 border_acc=0.803 wall=139.9s\n"}
+,{"stream_name":"stderr","time":512.487269624,"data":"\n"}
+,{"stream_name":"stderr","time":513.015149098,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B / 21.4MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \n"}
+,{"stream_name":"stderr","time":513.116517111,"data":"\rmodel.safetensors: reconstructing file:   7%|6         | 1.46MB / 21.4MB            \u001b[A\rmodel.safetensors: downloading bytes: ##9       | 6.37MB            \n"}
+,{"stream_name":"stderr","time":513.250652807,"data":"\rmodel.safetensors: reconstructing file:  75%|#######4  | 16.0MB / 21.4MB,  145kB/s  \u001b[A\rmodel.safetensors: downloading bytes: #######4  | 15.9MB,  630kB/s  \rmodel.safetensors: downloading bytes: ##########| 20.2MB, 1.97MB/s  \rmodel.safetensors: downloading bytes: ##########| 20.2MB, 1.97MB/s  \n"}
+,{"stream_name":"stderr","time":513.250906023,"data":"\rmodel.safetensors: reconstructing file: 100%|##########| 21.4MB / 21.4MB, 2.08MB/s  \n"}
+,{"stream_name":"stderr","time":516.17277958,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":516.172820364,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":525.122997516,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep01 loss=1.7870 val_acc=0.7172 val_f1=0.7029\n"}
+,{"stream_name":"stdout","time":534.863464708,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep02 loss=0.7588 val_acc=0.7579 val_f1=0.7654\n"}
+,{"stream_name":"stdout","time":544.749204212,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep03 loss=0.4958 val_acc=0.7534 val_f1=0.7641\n"}
+,{"stream_name":"stdout","time":554.331293846,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep04 loss=0.4129 val_acc=0.8371 val_f1=0.8596\n"}
+,{"stream_name":"stdout","time":563.991156643,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep05 loss=0.3122 val_acc=0.8439 val_f1=0.8550\n"}
+,{"stream_name":"stdout","time":573.616501864,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep06 loss=0.2195 val_acc=0.8326 val_f1=0.8563\n"}
+,{"stream_name":"stdout","time":583.160369478,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep07 loss=0.1770 val_acc=0.8643 val_f1=0.8836\n"}
+,{"stream_name":"stdout","time":592.910446768,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep08 loss=0.1646 val_acc=0.8575 val_f1=0.8783\n"}
+,{"stream_name":"stdout","time":602.569787899,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep09 loss=0.1173 val_acc=0.8891 val_f1=0.9029\n"}
+,{"stream_name":"stdout","time":612.277875394,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep10 loss=0.0949 val_acc=0.8824 val_f1=0.9009\n"}
+,{"stream_name":"stdout","time":621.873106862,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep11 loss=0.0805 val_acc=0.8846 val_f1=0.9040\n"}
+,{"stream_name":"stdout","time":631.637604072,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep12 loss=0.0510 val_acc=0.8869 val_f1=0.9067\n"}
+,{"stream_name":"stdout","time":641.341408241,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep13 loss=0.0777 val_acc=0.8937 val_f1=0.9151\n"}
+,{"stream_name":"stdout","time":650.976384645,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep14 loss=0.0606 val_acc=0.8982 val_f1=0.9164\n"}
+,{"stream_name":"stdout","time":660.631292474,"data":"  [efficientnet_b0__clean__pre__ce__s0] ep15 loss=0.0539 val_acc=0.8891 val_f1=0.9093\n"}
+,{"stream_name":"stderr","time":664.930389489,"data":"/kaggle/src/script.py:382: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":664.930439567,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stdout","time":666.341141102,"data":"DONE efficientnet_b0__clean__pre__ce__s0: test_acc=0.8778 f1=0.8975 ece=0.077-\u003e0.032 border_acc=0.828 wall=154.2s\n"}
+,{"stream_name":"stderr","time":667.544556531,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":667.54459391,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":676.829910306,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep01 loss=1.9355 val_acc=0.6471 val_f1=0.6505\n"}
+,{"stream_name":"stdout","time":686.563604033,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep02 loss=0.8009 val_acc=0.7760 val_f1=0.7864\n"}
+,{"stream_name":"stdout","time":696.34062642,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep03 loss=0.5472 val_acc=0.7941 val_f1=0.8032\n"}
+,{"stream_name":"stdout","time":706.086040494,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep04 loss=0.3815 val_acc=0.8394 val_f1=0.8557\n"}
+,{"stream_name":"stdout","time":715.773135737,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep05 loss=0.3177 val_acc=0.8462 val_f1=0.8427\n"}
+,{"stream_name":"stdout","time":725.529101053,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep06 loss=0.2465 val_acc=0.8552 val_f1=0.8739\n"}
+,{"stream_name":"stdout","time":735.280759691,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep07 loss=0.2164 val_acc=0.8688 val_f1=0.8966\n"}
+,{"stream_name":"stdout","time":744.982552402,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep08 loss=0.1487 val_acc=0.8846 val_f1=0.9106\n"}
+,{"stream_name":"stdout","time":754.793420249,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep09 loss=0.1096 val_acc=0.8778 val_f1=0.8946\n"}
+,{"stream_name":"stdout","time":764.474642725,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep10 loss=0.0956 val_acc=0.8643 val_f1=0.8939\n"}
+,{"stream_name":"stdout","time":774.131467371,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep11 loss=0.0772 val_acc=0.8914 val_f1=0.9107\n"}
+,{"stream_name":"stdout","time":783.908459892,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep12 loss=0.0629 val_acc=0.9095 val_f1=0.9226\n"}
+,{"stream_name":"stdout","time":793.611753627,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep13 loss=0.0459 val_acc=0.9118 val_f1=0.9264\n"}
+,{"stream_name":"stdout","time":803.372834296,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep14 loss=0.0466 val_acc=0.9186 val_f1=0.9370\n"}
+,{"stream_name":"stdout","time":812.959181963,"data":"  [efficientnet_b0__clean__pre__ce__s1] ep15 loss=0.0403 val_acc=0.9163 val_f1=0.9330\n"}
+,{"stream_name":"stdout","time":817.154625283,"data":"DONE efficientnet_b0__clean__pre__ce__s1: test_acc=0.8688 f1=0.8896 ece=0.097-\u003e0.047 border_acc=0.796 wall=150.7s\n"}
+,{"stream_name":"stderr","time":818.391683508,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":818.391754224,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":827.437097928,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep01 loss=2.0164 val_acc=0.7104 val_f1=0.7288\n"}
+,{"stream_name":"stdout","time":837.10090434,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep02 loss=0.7354 val_acc=0.7851 val_f1=0.8077\n"}
+,{"stream_name":"stdout","time":846.876078874,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep03 loss=0.4984 val_acc=0.8122 val_f1=0.8362\n"}
+,{"stream_name":"stdout","time":856.52158326,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep04 loss=0.3860 val_acc=0.8416 val_f1=0.8575\n"}
+,{"stream_name":"stdout","time":866.341269136,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep05 loss=0.2992 val_acc=0.8439 val_f1=0.8671\n"}
+,{"stream_name":"stdout","time":876.105293421,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep06 loss=0.2886 val_acc=0.8190 val_f1=0.8483\n"}
+,{"stream_name":"stdout","time":885.786806812,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep07 loss=0.1999 val_acc=0.8801 val_f1=0.8994\n"}
+,{"stream_name":"stdout","time":895.539866938,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep08 loss=0.1688 val_acc=0.8710 val_f1=0.8870\n"}
+,{"stream_name":"stdout","time":905.278475492,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep09 loss=0.1107 val_acc=0.9027 val_f1=0.9182\n"}
+,{"stream_name":"stdout","time":915.104442159,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep10 loss=0.0844 val_acc=0.9027 val_f1=0.9190\n"}
+,{"stream_name":"stdout","time":924.789456915,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep11 loss=0.0654 val_acc=0.9072 val_f1=0.9226\n"}
+,{"stream_name":"stdout","time":934.435407404,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep12 loss=0.0625 val_acc=0.8959 val_f1=0.9153\n"}
+,{"stream_name":"stdout","time":944.38799851,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep13 loss=0.0350 val_acc=0.8959 val_f1=0.9098\n"}
+,{"stream_name":"stdout","time":954.208550445,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep14 loss=0.0366 val_acc=0.8982 val_f1=0.9162\n"}
+,{"stream_name":"stdout","time":963.899297221,"data":"  [efficientnet_b0__clean__pre__ce__s2] ep15 loss=0.0300 val_acc=0.9095 val_f1=0.9277\n"}
+,{"stream_name":"stdout","time":968.191622422,"data":"DONE efficientnet_b0__clean__pre__ce__s2: test_acc=0.8846 f1=0.9069 ece=0.082-\u003e0.040 border_acc=0.554 wall=150.9s\n"}
+,{"stream_name":"stdout","time":980.808446677,"data":"  [resnet50__clean__pre__ce__s0] ep01 loss=1.3285 val_acc=0.5860 val_f1=0.4323\n"}
+,{"stream_name":"stdout","time":992.293387412,"data":"  [resnet50__clean__pre__ce__s0] ep02 loss=0.7450 val_acc=0.7511 val_f1=0.7600\n"}
+,{"stream_name":"stdout","time":1003.669238069,"data":"  [resnet50__clean__pre__ce__s0] ep03 loss=0.5189 val_acc=0.8145 val_f1=0.8224\n"}
+,{"stream_name":"stdout","time":1015.002392448,"data":"  [resnet50__clean__pre__ce__s0] ep04 loss=0.4133 val_acc=0.7964 val_f1=0.8050\n"}
+,{"stream_name":"stdout","time":1026.189673055,"data":"  [resnet50__clean__pre__ce__s0] ep05 loss=0.3820 val_acc=0.8235 val_f1=0.8359\n"}
+,{"stream_name":"stdout","time":1037.466232721,"data":"  [resnet50__clean__pre__ce__s0] ep06 loss=0.3446 val_acc=0.8326 val_f1=0.8424\n"}
+,{"stream_name":"stdout","time":1048.7463476,"data":"  [resnet50__clean__pre__ce__s0] ep07 loss=0.2992 val_acc=0.8281 val_f1=0.8406\n"}
+,{"stream_name":"stdout","time":1059.974373244,"data":"  [resnet50__clean__pre__ce__s0] ep08 loss=0.2824 val_acc=0.8575 val_f1=0.8784\n"}
+,{"stream_name":"stdout","time":1071.262275179,"data":"  [resnet50__clean__pre__ce__s0] ep09 loss=0.2490 val_acc=0.8462 val_f1=0.8674\n"}
+,{"stream_name":"stdout","time":1082.527935787,"data":"  [resnet50__clean__pre__ce__s0] ep10 loss=0.2498 val_acc=0.8462 val_f1=0.8701\n"}
+,{"stream_name":"stdout","time":1093.803792551,"data":"  [resnet50__clean__pre__ce__s0] ep11 loss=0.2224 val_acc=0.8620 val_f1=0.8860\n"}
+,{"stream_name":"stdout","time":1105.139144063,"data":"  [resnet50__clean__pre__ce__s0] ep12 loss=0.1892 val_acc=0.8665 val_f1=0.8897\n"}
+,{"stream_name":"stdout","time":1116.44349851,"data":"  [resnet50__clean__pre__ce__s0] ep13 loss=0.1815 val_acc=0.8597 val_f1=0.8856\n"}
+,{"stream_name":"stdout","time":1127.682290727,"data":"  [resnet50__clean__pre__ce__s0] ep14 loss=0.1982 val_acc=0.8665 val_f1=0.8894\n"}
+,{"stream_name":"stdout","time":1138.937073838,"data":"  [resnet50__clean__pre__ce__s0] ep15 loss=0.1914 val_acc=0.8710 val_f1=0.8951\n"}
+,{"stream_name":"stderr","time":1144.33757386,"data":"/kaggle/src/script.py:382: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":1144.337617071,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stdout","time":1148.042703502,"data":"DONE resnet50__clean__pre__ce__s0: test_acc=0.8529 f1=0.8777 ece=0.067-\u003e0.036 border_acc=0.803 wall=179.7s\n"}
+,{"stream_name":"stdout","time":1160.154846639,"data":"  [resnet50__clean__pre__ce__s1] ep01 loss=1.3490 val_acc=0.5407 val_f1=0.3588\n"}
+,{"stream_name":"stdout","time":1171.68118517,"data":"  [resnet50__clean__pre__ce__s1] ep02 loss=0.7449 val_acc=0.7738 val_f1=0.7789\n"}
+,{"stream_name":"stdout","time":1183.325888994,"data":"  [resnet50__clean__pre__ce__s1] ep03 loss=0.5253 val_acc=0.7692 val_f1=0.7850\n"}
+,{"stream_name":"stdout","time":1194.725786104,"data":"  [resnet50__clean__pre__ce__s1] ep04 loss=0.4432 val_acc=0.8077 val_f1=0.8174\n"}
+,{"stream_name":"stdout","time":1206.01365298,"data":"  [resnet50__clean__pre__ce__s1] ep05 loss=0.3747 val_acc=0.8213 val_f1=0.8308\n"}
+,{"stream_name":"stdout","time":1217.248078083,"data":"  [resnet50__clean__pre__ce__s1] ep06 loss=0.3341 val_acc=0.8303 val_f1=0.8433\n"}
+,{"stream_name":"stdout","time":1228.47042042,"data":"  [resnet50__clean__pre__ce__s1] ep07 loss=0.2962 val_acc=0.8507 val_f1=0.8533\n"}
+,{"stream_name":"stdout","time":1239.733859312,"data":"  [resnet50__clean__pre__ce__s1] ep08 loss=0.2599 val_acc=0.8484 val_f1=0.8655\n"}
+,{"stream_name":"stdout","time":1251.006521378,"data":"  [resnet50__clean__pre__ce__s1] ep09 loss=0.2449 val_acc=0.8529 val_f1=0.8684\n"}
+,{"stream_name":"stdout","time":1262.421778368,"data":"  [resnet50__clean__pre__ce__s1] ep10 loss=0.2105 val_acc=0.8575 val_f1=0.8630\n"}
+,{"stream_name":"stdout","time":1273.69555173,"data":"  [resnet50__clean__pre__ce__s1] ep11 loss=0.2059 val_acc=0.8439 val_f1=0.8615\n"}
+,{"stream_name":"stdout","time":1284.926785799,"data":"  [resnet50__clean__pre__ce__s1] ep12 loss=0.2116 val_acc=0.8552 val_f1=0.8708\n"}
+,{"stream_name":"stdout","time":1296.272771185,"data":"  [resnet50__clean__pre__ce__s1] ep13 loss=0.1937 val_acc=0.8620 val_f1=0.8783\n"}
+,{"stream_name":"stdout","time":1307.558901258,"data":"  [resnet50__clean__pre__ce__s1] ep14 loss=0.1808 val_acc=0.8575 val_f1=0.8702\n"}
+,{"stream_name":"stdout","time":1318.699766412,"data":"  [resnet50__clean__pre__ce__s1] ep15 loss=0.1949 val_acc=0.8643 val_f1=0.8768\n"}
+,{"stream_name":"stdout","time":1323.863821718,"data":"DONE resnet50__clean__pre__ce__s1: test_acc=0.8575 f1=0.8594 ece=0.044-\u003e0.025 border_acc=0.792 wall=175.7s\n"}
+,{"stream_name":"stdout","time":1335.932299133,"data":"  [resnet50__clean__pre__ce__s2] ep01 loss=1.3458 val_acc=0.5769 val_f1=0.4252\n"}
+,{"stream_name":"stdout","time":1347.339194306,"data":"  [resnet50__clean__pre__ce__s2] ep02 loss=0.7431 val_acc=0.7489 val_f1=0.7563\n"}
+,{"stream_name":"stdout","time":1358.762359282,"data":"  [resnet50__clean__pre__ce__s2] ep03 loss=0.5171 val_acc=0.8122 val_f1=0.8047\n"}
+,{"stream_name":"stdout","time":1370.120504678,"data":"  [resnet50__clean__pre__ce__s2] ep04 loss=0.4482 val_acc=0.8439 val_f1=0.8523\n"}
+,{"stream_name":"stdout","time":1381.456325908,"data":"  [resnet50__clean__pre__ce__s2] ep05 loss=0.3640 val_acc=0.8462 val_f1=0.8671\n"}
+,{"stream_name":"stdout","time":1392.776174157,"data":"  [resnet50__clean__pre__ce__s2] ep06 loss=0.3409 val_acc=0.8348 val_f1=0.8459\n"}
+,{"stream_name":"stdout","time":1403.947924454,"data":"  [resnet50__clean__pre__ce__s2] ep07 loss=0.2953 val_acc=0.8529 val_f1=0.8746\n"}
+,{"stream_name":"stdout","time":1415.256666079,"data":"  [resnet50__clean__pre__ce__s2] ep08 loss=0.2673 val_acc=0.8371 val_f1=0.8550\n"}
+,{"stream_name":"stdout","time":1426.497748829,"data":"  [resnet50__clean__pre__ce__s2] ep09 loss=0.2426 val_acc=0.8416 val_f1=0.8612\n"}
+,{"stream_name":"stdout","time":1437.714867871,"data":"  [resnet50__clean__pre__ce__s2] ep10 loss=0.2309 val_acc=0.8575 val_f1=0.8769\n"}
+,{"stream_name":"stdout","time":1449.044566389,"data":"  [resnet50__clean__pre__ce__s2] ep11 loss=0.1977 val_acc=0.8507 val_f1=0.8748\n"}
+,{"stream_name":"stdout","time":1460.297648268,"data":"  [resnet50__clean__pre__ce__s2] ep12 loss=0.1912 val_acc=0.8529 val_f1=0.8766\n"}
+,{"stream_name":"stdout","time":1471.591579036,"data":"  [resnet50__clean__pre__ce__s2] ep13 loss=0.1808 val_acc=0.8507 val_f1=0.8718\n"}
+,{"stream_name":"stdout","time":1482.855744048,"data":"  [resnet50__clean__pre__ce__s2] ep14 loss=0.1832 val_acc=0.8462 val_f1=0.8663\n"}
+,{"stream_name":"stdout","time":1494.111234853,"data":"  [resnet50__clean__pre__ce__s2] ep15 loss=0.1834 val_acc=0.8484 val_f1=0.8681\n"}
+,{"stream_name":"stdout","time":1499.237274319,"data":"DONE resnet50__clean__pre__ce__s2: test_acc=0.8371 f1=0.8430 ece=0.049-\u003e0.029 border_acc=0.778 wall=175.2s\n"}
+,{"stream_name":"stderr","time":1500.005054102,"data":"\n"}
+,{"stream_name":"stderr","time":1500.938143484,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B /  114MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \rmodel.safetensors: downloading bytes: #1        | 13.2MB            \rmodel.safetensors: downloading bytes: ######5   | 75.2MB, 1.29MB/s  \n"}
+,{"stream_name":"stderr","time":1501.023276318,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB            \u001b[A\rmodel.safetensors: downloading bytes: ##########|  109MB, 10.5MB/s  \rmodel.safetensors: downloading bytes: ##########|  109MB, 10.5MB/s  \n"}
+,{"stream_name":"stderr","time":1501.023312076,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB, 11.2MB/s  \n"}
+,{"stream_name":"stderr","time":1507.582856684,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":1507.582892118,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":1521.706385707,"data":"  [convnext_tiny__clean__pre__ce__s0] ep01 loss=0.8645 val_acc=0.7692 val_f1=0.7906\n"}
+,{"stream_name":"stdout","time":1537.189928643,"data":"  [convnext_tiny__clean__pre__ce__s0] ep02 loss=0.4575 val_acc=0.8416 val_f1=0.8557\n"}
+,{"stream_name":"stdout","time":1552.296143014,"data":"  [convnext_tiny__clean__pre__ce__s0] ep03 loss=0.3952 val_acc=0.8054 val_f1=0.8129\n"}
+,{"stream_name":"stdout","time":1566.970707248,"data":"  [convnext_tiny__clean__pre__ce__s0] ep04 loss=0.3063 val_acc=0.8688 val_f1=0.8814\n"}
+,{"stream_name":"stdout","time":1581.603899378,"data":"  [convnext_tiny__clean__pre__ce__s0] ep05 loss=0.2782 val_acc=0.8778 val_f1=0.8932\n"}
+,{"stream_name":"stdout","time":1596.343953842,"data":"  [convnext_tiny__clean__pre__ce__s0] ep06 loss=0.2257 val_acc=0.8824 val_f1=0.9008\n"}
+,{"stream_name":"stdout","time":1611.115850392,"data":"  [convnext_tiny__clean__pre__ce__s0] ep07 loss=0.1709 val_acc=0.9050 val_f1=0.9160\n"}
+,{"stream_name":"stdout","time":1625.855244252,"data":"  [convnext_tiny__clean__pre__ce__s0] ep08 loss=0.1487 val_acc=0.9140 val_f1=0.9271\n"}
+,{"stream_name":"stdout","time":1640.604864391,"data":"  [convnext_tiny__clean__pre__ce__s0] ep09 loss=0.1003 val_acc=0.9140 val_f1=0.9189\n"}
+,{"stream_name":"stdout","time":1655.146323863,"data":"  [convnext_tiny__clean__pre__ce__s0] ep10 loss=0.0861 val_acc=0.9321 val_f1=0.9436\n"}
+,{"stream_name":"stdout","time":1669.74420779,"data":"  [convnext_tiny__clean__pre__ce__s0] ep11 loss=0.0574 val_acc=0.9163 val_f1=0.9283\n"}
+,{"stream_name":"stdout","time":1684.181169302,"data":"  [convnext_tiny__clean__pre__ce__s0] ep12 loss=0.0609 val_acc=0.9186 val_f1=0.9368\n"}
+,{"stream_name":"stdout","time":1698.621069803,"data":"  [convnext_tiny__clean__pre__ce__s0] ep13 loss=0.0325 val_acc=0.9276 val_f1=0.9434\n"}
+,{"stream_name":"stdout","time":1713.051413722,"data":"  [convnext_tiny__clean__pre__ce__s0] ep14 loss=0.0215 val_acc=0.9299 val_f1=0.9435\n"}
+,{"stream_name":"stdout","time":1727.504097825,"data":"  [convnext_tiny__clean__pre__ce__s0] ep15 loss=0.0210 val_acc=0.9276 val_f1=0.9434\n"}
+,{"stream_name":"stderr","time":1733.329072921,"data":"/kaggle/src/script.py:382: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":1733.329124557,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stdout","time":1738.224489053,"data":"DONE convnext_tiny__clean__pre__ce__s0: test_acc=0.9027 f1=0.9178 ece=0.069-\u003e0.020 border_acc=0.871 wall=238.8s\n"}
+,{"stream_name":"stderr","time":1740.165944671,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":1740.166006068,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":1754.198115426,"data":"  [convnext_tiny__clean__pre__ce__s1] ep01 loss=0.8713 val_acc=0.7421 val_f1=0.7282\n"}
+,{"stream_name":"stdout","time":1769.527751576,"data":"  [convnext_tiny__clean__pre__ce__s1] ep02 loss=0.5198 val_acc=0.8122 val_f1=0.8390\n"}
+,{"stream_name":"stdout","time":1784.588627416,"data":"  [convnext_tiny__clean__pre__ce__s1] ep03 loss=0.4103 val_acc=0.8145 val_f1=0.8301\n"}
+,{"stream_name":"stdout","time":1799.282039897,"data":"  [convnext_tiny__clean__pre__ce__s1] ep04 loss=0.3578 val_acc=0.8032 val_f1=0.8311\n"}
+,{"stream_name":"stdout","time":1813.912193115,"data":"  [convnext_tiny__clean__pre__ce__s1] ep05 loss=0.2597 val_acc=0.8643 val_f1=0.8910\n"}
+,{"stream_name":"stdout","time":1828.620395273,"data":"  [convnext_tiny__clean__pre__ce__s1] ep06 loss=0.2343 val_acc=0.8484 val_f1=0.8685\n"}
+,{"stream_name":"stdout","time":1843.347161699,"data":"  [convnext_tiny__clean__pre__ce__s1] ep07 loss=0.2006 val_acc=0.8643 val_f1=0.8877\n"}
+,{"stream_name":"stdout","time":1858.094713904,"data":"  [convnext_tiny__clean__pre__ce__s1] ep08 loss=0.1601 val_acc=0.8665 val_f1=0.8957\n"}
+,{"stream_name":"stdout","time":1872.897125923,"data":"  [convnext_tiny__clean__pre__ce__s1] ep09 loss=0.1245 val_acc=0.9140 val_f1=0.9249\n"}
+,{"stream_name":"stdout","time":1887.542069191,"data":"  [convnext_tiny__clean__pre__ce__s1] ep10 loss=0.0901 val_acc=0.9140 val_f1=0.9284\n"}
+,{"stream_name":"stdout","time":1902.179519356,"data":"  [convnext_tiny__clean__pre__ce__s1] ep11 loss=0.0666 val_acc=0.9276 val_f1=0.9391\n"}
+,{"stream_name":"stdout","time":1916.778781706,"data":"  [convnext_tiny__clean__pre__ce__s1] ep12 loss=0.0552 val_acc=0.9208 val_f1=0.9363\n"}
+,{"stream_name":"stdout","time":1931.246144599,"data":"  [convnext_tiny__clean__pre__ce__s1] ep13 loss=0.0433 val_acc=0.9231 val_f1=0.9354\n"}
+,{"stream_name":"stdout","time":1945.74062941,"data":"  [convnext_tiny__clean__pre__ce__s1] ep14 loss=0.0387 val_acc=0.9321 val_f1=0.9415\n"}
+,{"stream_name":"stdout","time":1960.290151881,"data":"  [convnext_tiny__clean__pre__ce__s1] ep15 loss=0.0274 val_acc=0.9321 val_f1=0.9431\n"}
+,{"stream_name":"stdout","time":1966.047999306,"data":"DONE convnext_tiny__clean__pre__ce__s1: test_acc=0.8982 f1=0.9188 ece=0.091-\u003e0.045 border_acc=0.848 wall=227.6s\n"}
+,{"stream_name":"stderr","time":1967.687763861,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":1967.687844094,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":1981.749815377,"data":"  [convnext_tiny__clean__pre__ce__s2] ep01 loss=0.8714 val_acc=0.8122 val_f1=0.8256\n"}
+,{"stream_name":"stdout","time":1996.807515256,"data":"  [convnext_tiny__clean__pre__ce__s2] ep02 loss=0.5193 val_acc=0.7828 val_f1=0.8037\n"}
+,{"stream_name":"stdout","time":2011.559834201,"data":"  [convnext_tiny__clean__pre__ce__s2] ep03 loss=0.3673 val_acc=0.8348 val_f1=0.8491\n"}
+,{"stream_name":"stdout","time":2026.477775,"data":"  [convnext_tiny__clean__pre__ce__s2] ep04 loss=0.3017 val_acc=0.8733 val_f1=0.8802\n"}
+,{"stream_name":"stdout","time":2041.234899752,"data":"  [convnext_tiny__clean__pre__ce__s2] ep05 loss=0.2636 val_acc=0.8620 val_f1=0.8797\n"}
+,{"stream_name":"stdout","time":2055.910674878,"data":"  [convnext_tiny__clean__pre__ce__s2] ep06 loss=0.2153 val_acc=0.8914 val_f1=0.9044\n"}
+,{"stream_name":"stdout","time":2070.572360768,"data":"  [convnext_tiny__clean__pre__ce__s2] ep07 loss=0.1663 val_acc=0.9163 val_f1=0.9251\n"}
+,{"stream_name":"stdout","time":2085.238543349,"data":"  [convnext_tiny__clean__pre__ce__s2] ep08 loss=0.1344 val_acc=0.9186 val_f1=0.9205\n"}
+,{"stream_name":"stdout","time":2099.866374046,"data":"  [convnext_tiny__clean__pre__ce__s2] ep09 loss=0.0994 val_acc=0.9072 val_f1=0.9216\n"}
+,{"stream_name":"stdout","time":2114.465322004,"data":"  [convnext_tiny__clean__pre__ce__s2] ep10 loss=0.0960 val_acc=0.9027 val_f1=0.9183\n"}
+,{"stream_name":"stdout","time":2128.987138784,"data":"  [convnext_tiny__clean__pre__ce__s2] ep11 loss=0.0553 val_acc=0.9050 val_f1=0.9222\n"}
+,{"stream_name":"stdout","time":2143.527941903,"data":"  [convnext_tiny__clean__pre__ce__s2] ep12 loss=0.0419 val_acc=0.9344 val_f1=0.9367\n"}
+,{"stream_name":"stdout","time":2158.126576476,"data":"  [convnext_tiny__clean__pre__ce__s2] ep13 loss=0.0247 val_acc=0.9321 val_f1=0.9388\n"}
+,{"stream_name":"stdout","time":2172.715975098,"data":"  [convnext_tiny__clean__pre__ce__s2] ep14 loss=0.0181 val_acc=0.9321 val_f1=0.9352\n"}
+,{"stream_name":"stdout","time":2187.168436895,"data":"  [convnext_tiny__clean__pre__ce__s2] ep15 loss=0.0115 val_acc=0.9253 val_f1=0.9308\n"}
+,{"stream_name":"stdout","time":2192.804241078,"data":"DONE convnext_tiny__clean__pre__ce__s2: test_acc=0.9095 f1=0.9235 ece=0.071-\u003e0.026 border_acc=0.887 wall=226.6s\n"}
+,{"stream_name":"stderr","time":2193.610509286,"data":"\n"}
+,{"stream_name":"stderr","time":2194.84485202,"data":"\rmodel.safetensors: reconstructing file:   0%|          |  0.00B /  114MB            \u001b[A\rmodel.safetensors: downloading bytes:           |  0.00B            \rmodel.safetensors: downloading bytes: 1         | 2.26MB            \rmodel.safetensors: downloading bytes: ####7     | 54.3MB,  222kB/s  \rmodel.safetensors: downloading bytes: ########1 | 93.2MB, 7.29MB/s  \n"}
+,{"stream_name":"stderr","time":2194.8779793,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB            \u001b[A\rmodel.safetensors: downloading bytes: ##########|  107MB, 10.2MB/s  \rmodel.safetensors: downloading bytes: ##########|  107MB, 10.2MB/s  \n"}
+,{"stream_name":"stderr","time":2194.878218366,"data":"\rmodel.safetensors: reconstructing file: 100%|##########|  114MB /  114MB, 11.0MB/s  \n"}
+,{"stream_name":"stdout","time":2211.989769388,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep01 loss=0.9497 val_acc=0.8122 val_f1=0.8246\n"}
+,{"stream_name":"stdout","time":2228.460432302,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep02 loss=0.4380 val_acc=0.8552 val_f1=0.8588\n"}
+,{"stream_name":"stdout","time":2244.725402473,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep03 loss=0.3797 val_acc=0.8077 val_f1=0.8316\n"}
+,{"stream_name":"stdout","time":2260.664942623,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep04 loss=0.3003 val_acc=0.8733 val_f1=0.8911\n"}
+,{"stream_name":"stdout","time":2276.584496208,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep05 loss=0.2597 val_acc=0.8869 val_f1=0.9006\n"}
+,{"stream_name":"stdout","time":2292.47649444,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep06 loss=0.2362 val_acc=0.8869 val_f1=0.9032\n"}
+,{"stream_name":"stdout","time":2308.435452908,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep07 loss=0.1696 val_acc=0.9050 val_f1=0.9220\n"}
+,{"stream_name":"stdout","time":2324.311036101,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep08 loss=0.1459 val_acc=0.8891 val_f1=0.9157\n"}
+,{"stream_name":"stdout","time":2340.153139136,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep09 loss=0.1182 val_acc=0.8937 val_f1=0.9100\n"}
+,{"stream_name":"stdout","time":2355.988922579,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep10 loss=0.1171 val_acc=0.9005 val_f1=0.9206\n"}
+,{"stream_name":"stdout","time":2371.714057899,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep11 loss=0.0857 val_acc=0.9231 val_f1=0.9411\n"}
+,{"stream_name":"stdout","time":2387.541770795,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep12 loss=0.0784 val_acc=0.9276 val_f1=0.9438\n"}
+,{"stream_name":"stdout","time":2403.433411985,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep13 loss=0.0604 val_acc=0.9253 val_f1=0.9442\n"}
+,{"stream_name":"stdout","time":2419.25247211,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep14 loss=0.0476 val_acc=0.9253 val_f1=0.9417\n"}
+,{"stream_name":"stdout","time":2435.011717154,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s0] ep15 loss=0.0539 val_acc=0.9208 val_f1=0.9387\n"}
+,{"stream_name":"stderr","time":2441.963752843,"data":"/kaggle/src/script.py:382: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":2441.963814677,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stderr","time":2441.972484079,"data":"/usr/local/lib/python3.13/dist-packages/torch/__init__.py:2254: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!\n"}
+,{"stream_name":"stderr","time":2441.972511661,"data":"  if not condition:\n"}
+,{"stream_name":"stdout","time":2452.392850025,"data":"DONE swin_tiny_patch4_window7_224__clean__pre__ce__s0: test_acc=0.9299 f1=0.9467 ece=0.052-\u003e0.038 border_acc=0.891 wall=259.4s\n"}
+,{"stream_name":"stdout","time":2469.317745392,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep01 loss=0.9904 val_acc=0.7828 val_f1=0.8057\n"}
+,{"stream_name":"stdout","time":2486.231241755,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep02 loss=0.4435 val_acc=0.8235 val_f1=0.8461\n"}
+,{"stream_name":"stdout","time":2502.719143378,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep03 loss=0.3684 val_acc=0.8552 val_f1=0.8698\n"}
+,{"stream_name":"stdout","time":2518.840194662,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep04 loss=0.3114 val_acc=0.8643 val_f1=0.8804\n"}
+,{"stream_name":"stdout","time":2534.611931832,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep05 loss=0.2672 val_acc=0.8891 val_f1=0.9107\n"}
+,{"stream_name":"stdout","time":2550.40012641,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep06 loss=0.2403 val_acc=0.8846 val_f1=0.9097\n"}
+,{"stream_name":"stdout","time":2566.23462009,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep07 loss=0.1830 val_acc=0.9005 val_f1=0.9176\n"}
+,{"stream_name":"stdout","time":2582.333989753,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep08 loss=0.1697 val_acc=0.8914 val_f1=0.9142\n"}
+,{"stream_name":"stdout","time":2598.245854613,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep09 loss=0.1450 val_acc=0.9027 val_f1=0.9294\n"}
+,{"stream_name":"stdout","time":2614.164385084,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep10 loss=0.1233 val_acc=0.9208 val_f1=0.9431\n"}
+,{"stream_name":"stdout","time":2629.996146662,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep11 loss=0.0850 val_acc=0.9163 val_f1=0.9406\n"}
+,{"stream_name":"stdout","time":2645.699742821,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep12 loss=0.0822 val_acc=0.9186 val_f1=0.9381\n"}
+,{"stream_name":"stdout","time":2661.330285222,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep13 loss=0.0626 val_acc=0.9253 val_f1=0.9447\n"}
+,{"stream_name":"stdout","time":2677.20206335,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep14 loss=0.0527 val_acc=0.9231 val_f1=0.9427\n"}
+,{"stream_name":"stdout","time":2693.013325696,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s1] ep15 loss=0.0522 val_acc=0.9231 val_f1=0.9429\n"}
+,{"stream_name":"stdout","time":2699.761053473,"data":"DONE swin_tiny_patch4_window7_224__clean__pre__ce__s1: test_acc=0.9208 f1=0.9393 ece=0.044-\u003e0.021 border_acc=0.900 wall=247.1s\n"}
+,{"stream_name":"stdout","time":2716.878427557,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep01 loss=0.9730 val_acc=0.8054 val_f1=0.7991\n"}
+,{"stream_name":"stdout","time":2733.188921842,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep02 loss=0.4378 val_acc=0.8416 val_f1=0.8596\n"}
+,{"stream_name":"stdout","time":2749.327421507,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep03 loss=0.3422 val_acc=0.8281 val_f1=0.8612\n"}
+,{"stream_name":"stdout","time":2765.438479771,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep04 loss=0.2746 val_acc=0.8529 val_f1=0.8682\n"}
+,{"stream_name":"stdout","time":2781.418096872,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep05 loss=0.2750 val_acc=0.8733 val_f1=0.8889\n"}
+,{"stream_name":"stdout","time":2797.525192484,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep06 loss=0.1979 val_acc=0.8801 val_f1=0.9024\n"}
+,{"stream_name":"stdout","time":2813.572203447,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep07 loss=0.1911 val_acc=0.8869 val_f1=0.9124\n"}
+,{"stream_name":"stdout","time":2829.5527841,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep08 loss=0.1581 val_acc=0.9005 val_f1=0.9203\n"}
+,{"stream_name":"stdout","time":2845.656884707,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep09 loss=0.1236 val_acc=0.8710 val_f1=0.8976\n"}
+,{"stream_name":"stdout","time":2861.4826846,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep10 loss=0.1113 val_acc=0.9027 val_f1=0.9227\n"}
+,{"stream_name":"stdout","time":2877.339314834,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep11 loss=0.0774 val_acc=0.9208 val_f1=0.9407\n"}
+,{"stream_name":"stdout","time":2893.209897824,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep12 loss=0.0752 val_acc=0.9186 val_f1=0.9414\n"}
+,{"stream_name":"stdout","time":2909.080773049,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep13 loss=0.0639 val_acc=0.9140 val_f1=0.9372\n"}
+,{"stream_name":"stdout","time":2924.850241211,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep14 loss=0.0536 val_acc=0.9186 val_f1=0.9402\n"}
+,{"stream_name":"stdout","time":2940.639682543,"data":"  [swin_tiny_patch4_window7_224__clean__pre__ce__s2] ep15 loss=0.0426 val_acc=0.9231 val_f1=0.9446\n"}
+,{"stream_name":"stdout","time":2947.409037324,"data":"DONE swin_tiny_patch4_window7_224__clean__pre__ce__s2: test_acc=0.9208 f1=0.9381 ece=0.045-\u003e0.033 border_acc=0.903 wall=247.5s\n"}
+,{"stream_name":"stderr","time":2948.50263166,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":2948.502696993,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":2957.153371305,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep01 loss=2.9912 val_acc=0.3575 val_f1=0.2133\n"}
+,{"stream_name":"stdout","time":2966.356457652,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep02 loss=1.8273 val_acc=0.4005 val_f1=0.2848\n"}
+,{"stream_name":"stdout","time":2975.548460169,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep03 loss=1.7694 val_acc=0.3733 val_f1=0.3353\n"}
+,{"stream_name":"stdout","time":2984.689438644,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep04 loss=1.6161 val_acc=0.4457 val_f1=0.2921\n"}
+,{"stream_name":"stdout","time":2994.112435854,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep05 loss=1.4739 val_acc=0.4593 val_f1=0.3414\n"}
+,{"stream_name":"stdout","time":3003.337651422,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep06 loss=1.2996 val_acc=0.4593 val_f1=0.2881\n"}
+,{"stream_name":"stdout","time":3012.466846094,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep07 loss=1.2758 val_acc=0.5339 val_f1=0.4491\n"}
+,{"stream_name":"stdout","time":3021.646110237,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep08 loss=1.1221 val_acc=0.5633 val_f1=0.4727\n"}
+,{"stream_name":"stdout","time":3030.961341435,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep09 loss=1.0743 val_acc=0.6086 val_f1=0.6015\n"}
+,{"stream_name":"stdout","time":3040.218252966,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep10 loss=1.0459 val_acc=0.6176 val_f1=0.5811\n"}
+,{"stream_name":"stdout","time":3049.522240625,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep11 loss=0.9871 val_acc=0.6742 val_f1=0.6334\n"}
+,{"stream_name":"stdout","time":3058.8942577,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep12 loss=0.9242 val_acc=0.6787 val_f1=0.6694\n"}
+,{"stream_name":"stdout","time":3068.415399389,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep13 loss=0.8669 val_acc=0.6290 val_f1=0.6166\n"}
+,{"stream_name":"stdout","time":3077.882038306,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep14 loss=0.8581 val_acc=0.6742 val_f1=0.6914\n"}
+,{"stream_name":"stdout","time":3087.244442813,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep15 loss=0.8220 val_acc=0.6900 val_f1=0.6902\n"}
+,{"stream_name":"stdout","time":3096.510037264,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep16 loss=0.8081 val_acc=0.6855 val_f1=0.6878\n"}
+,{"stream_name":"stdout","time":3105.676191125,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep17 loss=0.7936 val_acc=0.6878 val_f1=0.6822\n"}
+,{"stream_name":"stdout","time":3114.968522418,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep18 loss=0.7867 val_acc=0.7036 val_f1=0.7053\n"}
+,{"stream_name":"stdout","time":3124.340432564,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep19 loss=0.7604 val_acc=0.6968 val_f1=0.7090\n"}
+,{"stream_name":"stdout","time":3133.789838936,"data":"  [mobilenetv2_100__clean__scratch__ce__s0] ep20 loss=0.7690 val_acc=0.6991 val_f1=0.7094\n"}
+,{"stream_name":"stdout","time":3137.944635075,"data":"DONE mobilenetv2_100__clean__scratch__ce__s0: test_acc=0.7376 f1=0.7354 ece=0.048-\u003e0.053 border_acc=0.570 wall=190.4s\n"}
+,{"stream_name":"stderr","time":3139.092584151,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":3139.092623563,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":3147.794354985,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep01 loss=2.8428 val_acc=0.2873 val_f1=0.1224\n"}
+,{"stream_name":"stdout","time":3157.18487874,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep02 loss=1.9198 val_acc=0.3190 val_f1=0.1841\n"}
+,{"stream_name":"stdout","time":3166.506863763,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep03 loss=1.8246 val_acc=0.3145 val_f1=0.2608\n"}
+,{"stream_name":"stdout","time":3175.823267925,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep04 loss=1.6027 val_acc=0.4231 val_f1=0.3242\n"}
+,{"stream_name":"stdout","time":3185.074623163,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep05 loss=1.4792 val_acc=0.3258 val_f1=0.1716\n"}
+,{"stream_name":"stdout","time":3194.309524987,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep06 loss=1.3846 val_acc=0.4638 val_f1=0.3113\n"}
+,{"stream_name":"stdout","time":3203.543757933,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep07 loss=1.2709 val_acc=0.5452 val_f1=0.4881\n"}
+,{"stream_name":"stdout","time":3212.844850905,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep08 loss=1.0859 val_acc=0.5430 val_f1=0.4718\n"}
+,{"stream_name":"stdout","time":3222.071971266,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep09 loss=1.0552 val_acc=0.5860 val_f1=0.5228\n"}
+,{"stream_name":"stdout","time":3231.23418462,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep10 loss=0.9786 val_acc=0.6041 val_f1=0.5551\n"}
+,{"stream_name":"stdout","time":3240.505948108,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep11 loss=0.9289 val_acc=0.6131 val_f1=0.5687\n"}
+,{"stream_name":"stdout","time":3249.74446468,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep12 loss=0.8630 val_acc=0.6131 val_f1=0.5822\n"}
+,{"stream_name":"stdout","time":3259.073897672,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep13 loss=0.8228 val_acc=0.6471 val_f1=0.6363\n"}
+,{"stream_name":"stdout","time":3268.299590147,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep14 loss=0.8216 val_acc=0.6380 val_f1=0.6190\n"}
+,{"stream_name":"stdout","time":3277.43605196,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep15 loss=0.8005 val_acc=0.6403 val_f1=0.6263\n"}
+,{"stream_name":"stdout","time":3286.631703134,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep16 loss=0.7712 val_acc=0.6561 val_f1=0.6612\n"}
+,{"stream_name":"stdout","time":3295.731648324,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep17 loss=0.7661 val_acc=0.6855 val_f1=0.6899\n"}
+,{"stream_name":"stdout","time":3305.054472627,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep18 loss=0.7475 val_acc=0.6833 val_f1=0.6771\n"}
+,{"stream_name":"stdout","time":3314.250139595,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep19 loss=0.7097 val_acc=0.6561 val_f1=0.6631\n"}
+,{"stream_name":"stdout","time":3323.443626384,"data":"  [mobilenetv2_100__clean__scratch__ce__s1] ep20 loss=0.7077 val_acc=0.6629 val_f1=0.6694\n"}
+,{"stream_name":"stdout","time":3327.53176006,"data":"DONE mobilenetv2_100__clean__scratch__ce__s1: test_acc=0.7466 f1=0.7527 ece=0.040-\u003e0.057 border_acc=0.475 wall=189.4s\n"}
+,{"stream_name":"stderr","time":3328.593769179,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":3328.593808862,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":3337.206717672,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep01 loss=2.8030 val_acc=0.2805 val_f1=0.1840\n"}
+,{"stream_name":"stdout","time":3346.383711183,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep02 loss=1.8952 val_acc=0.3235 val_f1=0.2053\n"}
+,{"stream_name":"stdout","time":3356.109377253,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep03 loss=1.7818 val_acc=0.2873 val_f1=0.2544\n"}
+,{"stream_name":"stdout","time":3365.306623221,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep04 loss=1.5862 val_acc=0.3710 val_f1=0.3084\n"}
+,{"stream_name":"stdout","time":3374.49241362,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep05 loss=1.3950 val_acc=0.4570 val_f1=0.3523\n"}
+,{"stream_name":"stdout","time":3383.710725726,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep06 loss=1.2806 val_acc=0.5792 val_f1=0.4077\n"}
+,{"stream_name":"stdout","time":3392.864804267,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep07 loss=1.1855 val_acc=0.5837 val_f1=0.4802\n"}
+,{"stream_name":"stdout","time":3402.07503086,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep08 loss=1.1222 val_acc=0.5362 val_f1=0.4350\n"}
+,{"stream_name":"stdout","time":3411.181182579,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep09 loss=1.0402 val_acc=0.5633 val_f1=0.5011\n"}
+,{"stream_name":"stdout","time":3420.437629761,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep10 loss=0.9725 val_acc=0.5973 val_f1=0.5754\n"}
+,{"stream_name":"stdout","time":3429.664962705,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep11 loss=0.9028 val_acc=0.6652 val_f1=0.6435\n"}
+,{"stream_name":"stdout","time":3438.869392378,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep12 loss=0.8793 val_acc=0.6493 val_f1=0.6191\n"}
+,{"stream_name":"stdout","time":3448.000899711,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep13 loss=0.8309 val_acc=0.6787 val_f1=0.6886\n"}
+,{"stream_name":"stdout","time":3457.265080701,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep14 loss=0.8103 val_acc=0.6742 val_f1=0.6741\n"}
+,{"stream_name":"stdout","time":3466.504930562,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep15 loss=0.7620 val_acc=0.6833 val_f1=0.6835\n"}
+,{"stream_name":"stdout","time":3475.66586955,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep16 loss=0.7319 val_acc=0.6833 val_f1=0.6741\n"}
+,{"stream_name":"stdout","time":3484.956936363,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep17 loss=0.7301 val_acc=0.7127 val_f1=0.7072\n"}
+,{"stream_name":"stdout","time":3494.21587581,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep18 loss=0.7035 val_acc=0.7036 val_f1=0.7129\n"}
+,{"stream_name":"stdout","time":3503.485039686,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep19 loss=0.7034 val_acc=0.7127 val_f1=0.7142\n"}
+,{"stream_name":"stdout","time":3512.762071733,"data":"  [mobilenetv2_100__clean__scratch__ce__s2] ep20 loss=0.7082 val_acc=0.7195 val_f1=0.7228\n"}
+,{"stream_name":"stdout","time":3516.886588209,"data":"DONE mobilenetv2_100__clean__scratch__ce__s2: test_acc=0.7036 f1=0.7098 ece=0.058-\u003e0.040 border_acc=0.566 wall=189.2s\n"}
+,{"stream_name":"stdout","time":3529.015013713,"data":"  [resnet50__clean__scratch__ce__s0] ep01 loss=1.1448 val_acc=0.5249 val_f1=0.4831\n"}
+,{"stream_name":"stdout","time":3540.49836482,"data":"  [resnet50__clean__scratch__ce__s0] ep02 loss=1.0746 val_acc=0.5973 val_f1=0.5130\n"}
+,{"stream_name":"stdout","time":3551.998151842,"data":"  [resnet50__clean__scratch__ce__s0] ep03 loss=0.9605 val_acc=0.5520 val_f1=0.4458\n"}
+,{"stream_name":"stdout","time":3563.328826264,"data":"  [resnet50__clean__scratch__ce__s0] ep04 loss=0.9482 val_acc=0.5814 val_f1=0.4891\n"}
+,{"stream_name":"stdout","time":3574.576316461,"data":"  [resnet50__clean__scratch__ce__s0] ep05 loss=0.8655 val_acc=0.6290 val_f1=0.5880\n"}
+,{"stream_name":"stdout","time":3585.953755442,"data":"  [resnet50__clean__scratch__ce__s0] ep06 loss=0.8366 val_acc=0.5995 val_f1=0.5789\n"}
+,{"stream_name":"stdout","time":3597.212615718,"data":"  [resnet50__clean__scratch__ce__s0] ep07 loss=0.8201 val_acc=0.5633 val_f1=0.4393\n"}
+,{"stream_name":"stdout","time":3608.522936936,"data":"  [resnet50__clean__scratch__ce__s0] ep08 loss=0.7600 val_acc=0.7014 val_f1=0.6906\n"}
+,{"stream_name":"stdout","time":3619.840952792,"data":"  [resnet50__clean__scratch__ce__s0] ep09 loss=0.7635 val_acc=0.7330 val_f1=0.7290\n"}
+,{"stream_name":"stdout","time":3631.125956528,"data":"  [resnet50__clean__scratch__ce__s0] ep10 loss=0.7323 val_acc=0.7195 val_f1=0.6997\n"}
+,{"stream_name":"stdout","time":3642.349225821,"data":"  [resnet50__clean__scratch__ce__s0] ep11 loss=0.7070 val_acc=0.6900 val_f1=0.6961\n"}
+,{"stream_name":"stdout","time":3653.667444636,"data":"  [resnet50__clean__scratch__ce__s0] ep12 loss=0.6490 val_acc=0.7217 val_f1=0.7324\n"}
+,{"stream_name":"stdout","time":3665.001700142,"data":"  [resnet50__clean__scratch__ce__s0] ep13 loss=0.6097 val_acc=0.7262 val_f1=0.7258\n"}
+,{"stream_name":"stdout","time":3676.290083463,"data":"  [resnet50__clean__scratch__ce__s0] ep14 loss=0.6147 val_acc=0.7534 val_f1=0.7518\n"}
+,{"stream_name":"stdout","time":3687.671618832,"data":"  [resnet50__clean__scratch__ce__s0] ep15 loss=0.5914 val_acc=0.7240 val_f1=0.7218\n"}
+,{"stream_name":"stdout","time":3698.903523378,"data":"  [resnet50__clean__scratch__ce__s0] ep16 loss=0.5749 val_acc=0.7330 val_f1=0.7361\n"}
+,{"stream_name":"stdout","time":3710.169260084,"data":"  [resnet50__clean__scratch__ce__s0] ep17 loss=0.5447 val_acc=0.7602 val_f1=0.7638\n"}
+,{"stream_name":"stdout","time":3721.579968006,"data":"  [resnet50__clean__scratch__ce__s0] ep18 loss=0.5393 val_acc=0.7670 val_f1=0.7749\n"}
+,{"stream_name":"stdout","time":3733.042880893,"data":"  [resnet50__clean__scratch__ce__s0] ep19 loss=0.5375 val_acc=0.7557 val_f1=0.7643\n"}
+,{"stream_name":"stdout","time":3744.308936034,"data":"  [resnet50__clean__scratch__ce__s0] ep20 loss=0.5273 val_acc=0.7602 val_f1=0.7655\n"}
+,{"stream_name":"stdout","time":3749.555924145,"data":"DONE resnet50__clean__scratch__ce__s0: test_acc=0.7602 f1=0.7665 ece=0.056-\u003e0.060 border_acc=0.548 wall=232.5s\n"}
+,{"stream_name":"stdout","time":3761.53837409,"data":"  [resnet50__clean__scratch__ce__s1] ep01 loss=1.1852 val_acc=0.4977 val_f1=0.3803\n"}
+,{"stream_name":"stdout","time":3773.067780704,"data":"  [resnet50__clean__scratch__ce__s1] ep02 loss=1.0537 val_acc=0.6290 val_f1=0.5077\n"}
+,{"stream_name":"stdout","time":3784.502786646,"data":"  [resnet50__clean__scratch__ce__s1] ep03 loss=0.9577 val_acc=0.6018 val_f1=0.5783\n"}
+,{"stream_name":"stdout","time":3795.849131073,"data":"  [resnet50__clean__scratch__ce__s1] ep04 loss=0.9537 val_acc=0.6222 val_f1=0.5496\n"}
+,{"stream_name":"stdout","time":3807.118341077,"data":"  [resnet50__clean__scratch__ce__s1] ep05 loss=0.8769 val_acc=0.6335 val_f1=0.6324\n"}
+,{"stream_name":"stdout","time":3818.412537542,"data":"  [resnet50__clean__scratch__ce__s1] ep06 loss=0.8202 val_acc=0.6652 val_f1=0.6907\n"}
+,{"stream_name":"stdout","time":3829.664413465,"data":"  [resnet50__clean__scratch__ce__s1] ep07 loss=0.8292 val_acc=0.6629 val_f1=0.6382\n"}
+,{"stream_name":"stdout","time":3840.876242583,"data":"  [resnet50__clean__scratch__ce__s1] ep08 loss=0.7440 val_acc=0.6810 val_f1=0.6746\n"}
+,{"stream_name":"stdout","time":3852.11911943,"data":"  [resnet50__clean__scratch__ce__s1] ep09 loss=0.7316 val_acc=0.6561 val_f1=0.6426\n"}
+,{"stream_name":"stdout","time":3863.310317614,"data":"  [resnet50__clean__scratch__ce__s1] ep10 loss=0.6615 val_acc=0.6810 val_f1=0.6740\n"}
+,{"stream_name":"stdout","time":3874.525032822,"data":"  [resnet50__clean__scratch__ce__s1] ep11 loss=0.6845 val_acc=0.7149 val_f1=0.7208\n"}
+,{"stream_name":"stdout","time":3885.837925829,"data":"  [resnet50__clean__scratch__ce__s1] ep12 loss=0.6359 val_acc=0.6991 val_f1=0.6865\n"}
+,{"stream_name":"stdout","time":3897.096777396,"data":"  [resnet50__clean__scratch__ce__s1] ep13 loss=0.6079 val_acc=0.7466 val_f1=0.7577\n"}
+,{"stream_name":"stdout","time":3908.418476779,"data":"  [resnet50__clean__scratch__ce__s1] ep14 loss=0.5977 val_acc=0.7511 val_f1=0.7545\n"}
+,{"stream_name":"stdout","time":3919.63629732,"data":"  [resnet50__clean__scratch__ce__s1] ep15 loss=0.5660 val_acc=0.7579 val_f1=0.7686\n"}
+,{"stream_name":"stdout","time":3930.921676559,"data":"  [resnet50__clean__scratch__ce__s1] ep16 loss=0.5463 val_acc=0.7873 val_f1=0.7943\n"}
+,{"stream_name":"stdout","time":3942.336168866,"data":"  [resnet50__clean__scratch__ce__s1] ep17 loss=0.5232 val_acc=0.7692 val_f1=0.7870\n"}
+,{"stream_name":"stdout","time":3953.588914575,"data":"  [resnet50__clean__scratch__ce__s1] ep18 loss=0.5370 val_acc=0.7828 val_f1=0.7973\n"}
+,{"stream_name":"stdout","time":3964.904926433,"data":"  [resnet50__clean__scratch__ce__s1] ep19 loss=0.5102 val_acc=0.7851 val_f1=0.7957\n"}
+,{"stream_name":"stdout","time":3976.211384354,"data":"  [resnet50__clean__scratch__ce__s1] ep20 loss=0.5120 val_acc=0.7828 val_f1=0.7954\n"}
+,{"stream_name":"stdout","time":3981.437458738,"data":"DONE resnet50__clean__scratch__ce__s1: test_acc=0.7715 f1=0.7888 ece=0.059-\u003e0.048 border_acc=0.586 wall=231.7s\n"}
+,{"stream_name":"stdout","time":3993.502463759,"data":"  [resnet50__clean__scratch__ce__s2] ep01 loss=1.1678 val_acc=0.6312 val_f1=0.5484\n"}
+,{"stream_name":"stdout","time":4004.921170119,"data":"  [resnet50__clean__scratch__ce__s2] ep02 loss=1.0521 val_acc=0.5385 val_f1=0.4490\n"}
+,{"stream_name":"stdout","time":4016.179338399,"data":"  [resnet50__clean__scratch__ce__s2] ep03 loss=0.9785 val_acc=0.6131 val_f1=0.5559\n"}
+,{"stream_name":"stdout","time":4027.579943336,"data":"  [resnet50__clean__scratch__ce__s2] ep04 loss=0.9326 val_acc=0.5679 val_f1=0.4473\n"}
+,{"stream_name":"stdout","time":4038.850189266,"data":"  [resnet50__clean__scratch__ce__s2] ep05 loss=0.8887 val_acc=0.6810 val_f1=0.6585\n"}
+,{"stream_name":"stdout","time":4050.215322621,"data":"  [resnet50__clean__scratch__ce__s2] ep06 loss=0.8995 val_acc=0.6448 val_f1=0.6243\n"}
+,{"stream_name":"stdout","time":4061.411516187,"data":"  [resnet50__clean__scratch__ce__s2] ep07 loss=0.8116 val_acc=0.6629 val_f1=0.6424\n"}
+,{"stream_name":"stdout","time":4072.683059576,"data":"  [resnet50__clean__scratch__ce__s2] ep08 loss=0.7819 val_acc=0.6606 val_f1=0.6320\n"}
+,{"stream_name":"stdout","time":4084.026785809,"data":"  [resnet50__clean__scratch__ce__s2] ep09 loss=0.7743 val_acc=0.6878 val_f1=0.6921\n"}
+,{"stream_name":"stdout","time":4095.436098428,"data":"  [resnet50__clean__scratch__ce__s2] ep10 loss=0.7402 val_acc=0.6968 val_f1=0.6808\n"}
+,{"stream_name":"stdout","time":4106.728043901,"data":"  [resnet50__clean__scratch__ce__s2] ep11 loss=0.7314 val_acc=0.7014 val_f1=0.6994\n"}
+,{"stream_name":"stdout","time":4118.09185605,"data":"  [resnet50__clean__scratch__ce__s2] ep12 loss=0.6648 val_acc=0.7172 val_f1=0.7195\n"}
+,{"stream_name":"stdout","time":4129.407509428,"data":"  [resnet50__clean__scratch__ce__s2] ep13 loss=0.6753 val_acc=0.7195 val_f1=0.7232\n"}
+,{"stream_name":"stdout","time":4140.703309548,"data":"  [resnet50__clean__scratch__ce__s2] ep14 loss=0.6399 val_acc=0.7262 val_f1=0.7301\n"}
+,{"stream_name":"stdout","time":4152.074622119,"data":"  [resnet50__clean__scratch__ce__s2] ep15 loss=0.6205 val_acc=0.7579 val_f1=0.7648\n"}
+,{"stream_name":"stdout","time":4163.387204891,"data":"  [resnet50__clean__scratch__ce__s2] ep16 loss=0.6118 val_acc=0.7670 val_f1=0.7723\n"}
+,{"stream_name":"stdout","time":4174.705470922,"data":"  [resnet50__clean__scratch__ce__s2] ep17 loss=0.5664 val_acc=0.7670 val_f1=0.7869\n"}
+,{"stream_name":"stdout","time":4186.021782841,"data":"  [resnet50__clean__scratch__ce__s2] ep18 loss=0.5390 val_acc=0.7624 val_f1=0.7831\n"}
+,{"stream_name":"stdout","time":4197.281181992,"data":"  [resnet50__clean__scratch__ce__s2] ep19 loss=0.5506 val_acc=0.7534 val_f1=0.7703\n"}
+,{"stream_name":"stdout","time":4208.537569205,"data":"  [resnet50__clean__scratch__ce__s2] ep20 loss=0.5598 val_acc=0.7670 val_f1=0.7864\n"}
+,{"stream_name":"stdout","time":4213.679238071,"data":"DONE resnet50__clean__scratch__ce__s2: test_acc=0.7557 f1=0.7774 ece=0.054-\u003e0.043 border_acc=0.568 wall=232.1s\n"}
+,{"stream_name":"stderr","time":4214.983832682,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":4214.983912604,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":4223.487337535,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep01 loss=2.1961 val_acc=0.6923 val_f1=0.6990\n"}
+,{"stream_name":"stdout","time":4232.559822589,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep02 loss=0.9377 val_acc=0.7466 val_f1=0.7649\n"}
+,{"stream_name":"stdout","time":4241.710988775,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep03 loss=0.6607 val_acc=0.7805 val_f1=0.8028\n"}
+,{"stream_name":"stdout","time":4250.863972116,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep04 loss=0.4937 val_acc=0.7986 val_f1=0.8161\n"}
+,{"stream_name":"stdout","time":4260.009074793,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep05 loss=0.4807 val_acc=0.8190 val_f1=0.8399\n"}
+,{"stream_name":"stdout","time":4269.238266815,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep06 loss=0.3664 val_acc=0.7805 val_f1=0.8118\n"}
+,{"stream_name":"stdout","time":4278.501857928,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep07 loss=0.2899 val_acc=0.8416 val_f1=0.8660\n"}
+,{"stream_name":"stdout","time":4287.734737462,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep08 loss=0.2598 val_acc=0.8303 val_f1=0.8524\n"}
+,{"stream_name":"stdout","time":4296.905056377,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep09 loss=0.1962 val_acc=0.8281 val_f1=0.8542\n"}
+,{"stream_name":"stdout","time":4305.984359289,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep10 loss=0.2196 val_acc=0.8281 val_f1=0.8551\n"}
+,{"stream_name":"stdout","time":4315.086727996,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep11 loss=0.1600 val_acc=0.8416 val_f1=0.8641\n"}
+,{"stream_name":"stdout","time":4324.251981214,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep12 loss=0.1502 val_acc=0.8462 val_f1=0.8697\n"}
+,{"stream_name":"stdout","time":4333.373739743,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep13 loss=0.1238 val_acc=0.8462 val_f1=0.8674\n"}
+,{"stream_name":"stdout","time":4342.456222987,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep14 loss=0.1295 val_acc=0.8439 val_f1=0.8668\n"}
+,{"stream_name":"stdout","time":4351.484377744,"data":"  [mobilenetv2_100__clean__pre__wce__s0] ep15 loss=0.1180 val_acc=0.8439 val_f1=0.8666\n"}
+,{"stream_name":"stdout","time":4355.635238891,"data":"DONE mobilenetv2_100__clean__pre__wce__s0: test_acc=0.8371 f1=0.8578 ece=0.080-\u003e0.031 border_acc=0.767 wall=141.8s\n"}
+,{"stream_name":"stderr","time":4356.935853989,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":4356.935926362,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":4365.357750561,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep01 loss=2.1898 val_acc=0.6493 val_f1=0.6495\n"}
+,{"stream_name":"stdout","time":4374.66821294,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep02 loss=0.9484 val_acc=0.7285 val_f1=0.7520\n"}
+,{"stream_name":"stdout","time":4383.995831352,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep03 loss=0.6514 val_acc=0.7941 val_f1=0.8185\n"}
+,{"stream_name":"stdout","time":4393.266080631,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep04 loss=0.4689 val_acc=0.7896 val_f1=0.7957\n"}
+,{"stream_name":"stdout","time":4402.404699225,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep05 loss=0.3776 val_acc=0.8054 val_f1=0.8292\n"}
+,{"stream_name":"stdout","time":4411.601206874,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep06 loss=0.3964 val_acc=0.8213 val_f1=0.8338\n"}
+,{"stream_name":"stdout","time":4420.823815213,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep07 loss=0.3112 val_acc=0.8281 val_f1=0.8503\n"}
+,{"stream_name":"stdout","time":4430.202704715,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep08 loss=0.2447 val_acc=0.8575 val_f1=0.8777\n"}
+,{"stream_name":"stdout","time":4439.321806876,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep09 loss=0.2066 val_acc=0.8665 val_f1=0.8901\n"}
+,{"stream_name":"stdout","time":4448.747434008,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep10 loss=0.1752 val_acc=0.8643 val_f1=0.8788\n"}
+,{"stream_name":"stdout","time":4457.937454994,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep11 loss=0.1701 val_acc=0.8710 val_f1=0.8877\n"}
+,{"stream_name":"stdout","time":4467.126853448,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep12 loss=0.1470 val_acc=0.8733 val_f1=0.8876\n"}
+,{"stream_name":"stdout","time":4476.431608063,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep13 loss=0.1317 val_acc=0.8643 val_f1=0.8835\n"}
+,{"stream_name":"stdout","time":4485.6075884,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep14 loss=0.1412 val_acc=0.8733 val_f1=0.8923\n"}
+,{"stream_name":"stdout","time":4494.906905151,"data":"  [mobilenetv2_100__clean__pre__wce__s1] ep15 loss=0.1485 val_acc=0.8665 val_f1=0.8828\n"}
+,{"stream_name":"stdout","time":4499.031576616,"data":"DONE mobilenetv2_100__clean__pre__wce__s1: test_acc=0.8484 f1=0.8579 ece=0.069-\u003e0.037 border_acc=0.805 wall=143.2s\n"}
+,{"stream_name":"stderr","time":4500.284085727,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":4500.284151331,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":4508.907707552,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep01 loss=2.1782 val_acc=0.7149 val_f1=0.7113\n"}
+,{"stream_name":"stdout","time":4518.171559039,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep02 loss=0.9314 val_acc=0.7602 val_f1=0.7606\n"}
+,{"stream_name":"stdout","time":4527.407451782,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep03 loss=0.6279 val_acc=0.7647 val_f1=0.7733\n"}
+,{"stream_name":"stdout","time":4536.682860413,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep04 loss=0.5114 val_acc=0.7624 val_f1=0.7631\n"}
+,{"stream_name":"stdout","time":4545.799755882,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep05 loss=0.3921 val_acc=0.7896 val_f1=0.8106\n"}
+,{"stream_name":"stdout","time":4555.057058863,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep06 loss=0.3490 val_acc=0.8258 val_f1=0.8378\n"}
+,{"stream_name":"stdout","time":4564.3091934,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep07 loss=0.3071 val_acc=0.8439 val_f1=0.8551\n"}
+,{"stream_name":"stdout","time":4573.689223394,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep08 loss=0.2858 val_acc=0.8394 val_f1=0.8551\n"}
+,{"stream_name":"stdout","time":4582.812711801,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep09 loss=0.2082 val_acc=0.8529 val_f1=0.8676\n"}
+,{"stream_name":"stdout","time":4591.884588744,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep10 loss=0.1692 val_acc=0.8665 val_f1=0.8791\n"}
+,{"stream_name":"stdout","time":4600.906029296,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep11 loss=0.1656 val_acc=0.8665 val_f1=0.8909\n"}
+,{"stream_name":"stdout","time":4610.0614613,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep12 loss=0.1360 val_acc=0.8801 val_f1=0.8949\n"}
+,{"stream_name":"stdout","time":4619.324688915,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep13 loss=0.1394 val_acc=0.8778 val_f1=0.8997\n"}
+,{"stream_name":"stdout","time":4628.728329709,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep14 loss=0.1348 val_acc=0.8778 val_f1=0.8981\n"}
+,{"stream_name":"stdout","time":4637.97609916,"data":"  [mobilenetv2_100__clean__pre__wce__s2] ep15 loss=0.1266 val_acc=0.8710 val_f1=0.8952\n"}
+,{"stream_name":"stdout","time":4642.193881809,"data":"DONE mobilenetv2_100__clean__pre__wce__s2: test_acc=0.8575 f1=0.8766 ece=0.086-\u003e0.041 border_acc=0.819 wall=143.0s\n"}
+,{"stream_name":"stderr","time":4643.800162495,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":4643.800209509,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":4652.048654402,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep01 loss=2.0513 val_acc=0.6833 val_f1=0.6797\n"}
+,{"stream_name":"stdout","time":4661.179925499,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep02 loss=0.7107 val_acc=0.7466 val_f1=0.7679\n"}
+,{"stream_name":"stdout","time":4670.433302171,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep03 loss=0.4703 val_acc=0.7715 val_f1=0.7829\n"}
+,{"stream_name":"stdout","time":4679.730894286,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep04 loss=0.2885 val_acc=0.7760 val_f1=0.7910\n"}
+,{"stream_name":"stdout","time":4688.919404305,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep05 loss=0.2465 val_acc=0.8100 val_f1=0.8290\n"}
+,{"stream_name":"stdout","time":4698.128257187,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep06 loss=0.1950 val_acc=0.7986 val_f1=0.8135\n"}
+,{"stream_name":"stdout","time":4707.362914266,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep07 loss=0.1640 val_acc=0.8348 val_f1=0.8478\n"}
+,{"stream_name":"stdout","time":4716.558625319,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep08 loss=0.1351 val_acc=0.8258 val_f1=0.8496\n"}
+,{"stream_name":"stdout","time":4725.645730929,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep09 loss=0.1035 val_acc=0.8575 val_f1=0.8692\n"}
+,{"stream_name":"stdout","time":4734.792306619,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep10 loss=0.1106 val_acc=0.8462 val_f1=0.8715\n"}
+,{"stream_name":"stdout","time":4744.051386758,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep11 loss=0.0717 val_acc=0.8484 val_f1=0.8650\n"}
+,{"stream_name":"stdout","time":4753.150620485,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep12 loss=0.0643 val_acc=0.8529 val_f1=0.8735\n"}
+,{"stream_name":"stdout","time":4762.268260514,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep13 loss=0.0633 val_acc=0.8597 val_f1=0.8774\n"}
+,{"stream_name":"stdout","time":4771.336824538,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep14 loss=0.0652 val_acc=0.8552 val_f1=0.8773\n"}
+,{"stream_name":"stdout","time":4780.418049069,"data":"  [mobilenetv2_100__clean__pre__focal__s0] ep15 loss=0.0565 val_acc=0.8597 val_f1=0.8778\n"}
+,{"stream_name":"stdout","time":4784.56266859,"data":"DONE mobilenetv2_100__clean__pre__focal__s0: test_acc=0.8439 f1=0.8603 ece=0.035-\u003e0.051 border_acc=0.790 wall=142.2s\n"}
+,{"stream_name":"stderr","time":4785.845114158,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":4785.845151925,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":4794.294210734,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep01 loss=1.8246 val_acc=0.6357 val_f1=0.6121\n"}
+,{"stream_name":"stdout","time":4803.38434143,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep02 loss=0.7401 val_acc=0.7081 val_f1=0.7193\n"}
+,{"stream_name":"stdout","time":4812.436864617,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep03 loss=0.4580 val_acc=0.7715 val_f1=0.7968\n"}
+,{"stream_name":"stdout","time":4821.569687908,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep04 loss=0.2928 val_acc=0.7919 val_f1=0.7925\n"}
+,{"stream_name":"stdout","time":4830.500821067,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep05 loss=0.2037 val_acc=0.8145 val_f1=0.8399\n"}
+,{"stream_name":"stdout","time":4839.727126964,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep06 loss=0.1890 val_acc=0.8235 val_f1=0.8456\n"}
+,{"stream_name":"stdout","time":4848.731168173,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep07 loss=0.1632 val_acc=0.8009 val_f1=0.8284\n"}
+,{"stream_name":"stdout","time":4857.643763901,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep08 loss=0.1183 val_acc=0.8326 val_f1=0.8409\n"}
+,{"stream_name":"stdout","time":4866.704477918,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep09 loss=0.1073 val_acc=0.8416 val_f1=0.8531\n"}
+,{"stream_name":"stdout","time":4875.804665117,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep10 loss=0.0841 val_acc=0.8597 val_f1=0.8725\n"}
+,{"stream_name":"stdout","time":4884.819486277,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep11 loss=0.0790 val_acc=0.8394 val_f1=0.8642\n"}
+,{"stream_name":"stdout","time":4893.857403792,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep12 loss=0.0603 val_acc=0.8620 val_f1=0.8810\n"}
+,{"stream_name":"stdout","time":4902.905904523,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep13 loss=0.0646 val_acc=0.8620 val_f1=0.8780\n"}
+,{"stream_name":"stdout","time":4911.846835349,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep14 loss=0.0676 val_acc=0.8620 val_f1=0.8798\n"}
+,{"stream_name":"stdout","time":4920.779880439,"data":"  [mobilenetv2_100__clean__pre__focal__s1] ep15 loss=0.0667 val_acc=0.8665 val_f1=0.8819\n"}
+,{"stream_name":"stdout","time":4925.013599208,"data":"DONE mobilenetv2_100__clean__pre__focal__s1: test_acc=0.8303 f1=0.8560 ece=0.026-\u003e0.021 border_acc=0.794 wall=140.3s\n"}
+,{"stream_name":"stderr","time":4926.235832056,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":4926.235880053,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":4934.81470574,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep01 loss=1.8742 val_acc=0.7014 val_f1=0.6922\n"}
+,{"stream_name":"stdout","time":4943.884146958,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep02 loss=0.7182 val_acc=0.7534 val_f1=0.7553\n"}
+,{"stream_name":"stdout","time":4952.993336953,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep03 loss=0.4143 val_acc=0.7624 val_f1=0.7641\n"}
+,{"stream_name":"stdout","time":4961.945408537,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep04 loss=0.2962 val_acc=0.7851 val_f1=0.7830\n"}
+,{"stream_name":"stdout","time":4970.992941975,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep05 loss=0.2177 val_acc=0.7851 val_f1=0.8141\n"}
+,{"stream_name":"stdout","time":4979.977814291,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep06 loss=0.1709 val_acc=0.8303 val_f1=0.8356\n"}
+,{"stream_name":"stdout","time":4989.041883663,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep07 loss=0.1644 val_acc=0.8258 val_f1=0.8359\n"}
+,{"stream_name":"stdout","time":4998.154676515,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep08 loss=0.1316 val_acc=0.8258 val_f1=0.8414\n"}
+,{"stream_name":"stdout","time":5007.287687987,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep09 loss=0.1043 val_acc=0.8462 val_f1=0.8621\n"}
+,{"stream_name":"stdout","time":5016.460648358,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep10 loss=0.0885 val_acc=0.8529 val_f1=0.8646\n"}
+,{"stream_name":"stdout","time":5025.568168482,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep11 loss=0.0867 val_acc=0.8507 val_f1=0.8645\n"}
+,{"stream_name":"stdout","time":5034.672071203,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep12 loss=0.0616 val_acc=0.8665 val_f1=0.8781\n"}
+,{"stream_name":"stdout","time":5043.875710465,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep13 loss=0.0668 val_acc=0.8597 val_f1=0.8743\n"}
+,{"stream_name":"stdout","time":5052.908426162,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep14 loss=0.0635 val_acc=0.8620 val_f1=0.8760\n"}
+,{"stream_name":"stdout","time":5061.956761866,"data":"  [mobilenetv2_100__clean__pre__focal__s2] ep15 loss=0.0604 val_acc=0.8620 val_f1=0.8753\n"}
+,{"stream_name":"stdout","time":5066.116971261,"data":"DONE mobilenetv2_100__clean__pre__focal__s2: test_acc=0.8507 f1=0.8689 ece=0.031-\u003e0.018 border_acc=0.787 wall=140.9s\n"}
+,{"stream_name":"stderr","time":5067.828489133,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":5067.828530564,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":5081.876861022,"data":"  [convnext_tiny__clean__pre__wce__s0] ep01 loss=0.8627 val_acc=0.7240 val_f1=0.7248\n"}
+,{"stream_name":"stdout","time":5096.93478251,"data":"  [convnext_tiny__clean__pre__wce__s0] ep02 loss=0.5396 val_acc=0.7760 val_f1=0.7620\n"}
+,{"stream_name":"stdout","time":5111.916246262,"data":"  [convnext_tiny__clean__pre__wce__s0] ep03 loss=0.4693 val_acc=0.7376 val_f1=0.7574\n"}
+,{"stream_name":"stdout","time":5126.685017528,"data":"  [convnext_tiny__clean__pre__wce__s0] ep04 loss=0.3277 val_acc=0.7986 val_f1=0.8210\n"}
+,{"stream_name":"stdout","time":5141.5431928,"data":"  [convnext_tiny__clean__pre__wce__s0] ep05 loss=0.2597 val_acc=0.8326 val_f1=0.8293\n"}
+,{"stream_name":"stdout","time":5156.389055096,"data":"  [convnext_tiny__clean__pre__wce__s0] ep06 loss=0.2381 val_acc=0.8371 val_f1=0.8742\n"}
+,{"stream_name":"stdout","time":5171.146891947,"data":"  [convnext_tiny__clean__pre__wce__s0] ep07 loss=0.1752 val_acc=0.8620 val_f1=0.8806\n"}
+,{"stream_name":"stdout","time":5185.900087927,"data":"  [convnext_tiny__clean__pre__wce__s0] ep08 loss=0.1482 val_acc=0.8778 val_f1=0.8946\n"}
+,{"stream_name":"stdout","time":5200.623802668,"data":"  [convnext_tiny__clean__pre__wce__s0] ep09 loss=0.1110 val_acc=0.8959 val_f1=0.9146\n"}
+,{"stream_name":"stdout","time":5215.333265859,"data":"  [convnext_tiny__clean__pre__wce__s0] ep10 loss=0.0681 val_acc=0.9140 val_f1=0.9340\n"}
+,{"stream_name":"stdout","time":5229.992210554,"data":"  [convnext_tiny__clean__pre__wce__s0] ep11 loss=0.0614 val_acc=0.9140 val_f1=0.9270\n"}
+,{"stream_name":"stdout","time":5244.497457797,"data":"  [convnext_tiny__clean__pre__wce__s0] ep12 loss=0.0500 val_acc=0.9072 val_f1=0.9268\n"}
+,{"stream_name":"stdout","time":5259.017441852,"data":"  [convnext_tiny__clean__pre__wce__s0] ep13 loss=0.0355 val_acc=0.9231 val_f1=0.9387\n"}
+,{"stream_name":"stdout","time":5273.621250645,"data":"  [convnext_tiny__clean__pre__wce__s0] ep14 loss=0.0199 val_acc=0.9231 val_f1=0.9387\n"}
+,{"stream_name":"stdout","time":5288.097135975,"data":"  [convnext_tiny__clean__pre__wce__s0] ep15 loss=0.0152 val_acc=0.9231 val_f1=0.9387\n"}
+,{"stream_name":"stdout","time":5293.778463542,"data":"DONE convnext_tiny__clean__pre__wce__s0: test_acc=0.9072 f1=0.9298 ece=0.063-\u003e0.018 border_acc=0.878 wall=227.5s\n"}
+,{"stream_name":"stderr","time":5295.439904389,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":5295.439984747,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":5309.479056093,"data":"  [convnext_tiny__clean__pre__wce__s1] ep01 loss=0.9489 val_acc=0.7624 val_f1=0.7915\n"}
+,{"stream_name":"stdout","time":5324.530264543,"data":"  [convnext_tiny__clean__pre__wce__s1] ep02 loss=0.4478 val_acc=0.6900 val_f1=0.7327\n"}
+,{"stream_name":"stdout","time":5339.31017106,"data":"  [convnext_tiny__clean__pre__wce__s1] ep03 loss=0.4159 val_acc=0.7896 val_f1=0.8035\n"}
+,{"stream_name":"stdout","time":5354.22742757,"data":"  [convnext_tiny__clean__pre__wce__s1] ep04 loss=0.2990 val_acc=0.7896 val_f1=0.8264\n"}
+,{"stream_name":"stdout","time":5369.007593309,"data":"  [convnext_tiny__clean__pre__wce__s1] ep05 loss=0.2362 val_acc=0.7353 val_f1=0.7821\n"}
+,{"stream_name":"stdout","time":5383.672553807,"data":"  [convnext_tiny__clean__pre__wce__s1] ep06 loss=0.2651 val_acc=0.8846 val_f1=0.9031\n"}
+,{"stream_name":"stdout","time":5398.460845256,"data":"  [convnext_tiny__clean__pre__wce__s1] ep07 loss=0.1792 val_acc=0.8416 val_f1=0.8685\n"}
+,{"stream_name":"stdout","time":5413.167195561,"data":"  [convnext_tiny__clean__pre__wce__s1] ep08 loss=0.1268 val_acc=0.9027 val_f1=0.9201\n"}
+,{"stream_name":"stdout","time":5427.828802348,"data":"  [convnext_tiny__clean__pre__wce__s1] ep09 loss=0.0911 val_acc=0.9118 val_f1=0.9222\n"}
+,{"stream_name":"stdout","time":5442.489041817,"data":"  [convnext_tiny__clean__pre__wce__s1] ep10 loss=0.0880 val_acc=0.9163 val_f1=0.9256\n"}
+,{"stream_name":"stdout","time":5457.131261105,"data":"  [convnext_tiny__clean__pre__wce__s1] ep11 loss=0.0550 val_acc=0.9231 val_f1=0.9344\n"}
+,{"stream_name":"stdout","time":5471.756528291,"data":"  [convnext_tiny__clean__pre__wce__s1] ep12 loss=0.0419 val_acc=0.9118 val_f1=0.9221\n"}
+,{"stream_name":"stdout","time":5486.354188836,"data":"  [convnext_tiny__clean__pre__wce__s1] ep13 loss=0.0199 val_acc=0.9186 val_f1=0.9268\n"}
+,{"stream_name":"stdout","time":5500.831234097,"data":"  [convnext_tiny__clean__pre__wce__s1] ep14 loss=0.0297 val_acc=0.9231 val_f1=0.9276\n"}
+,{"stream_name":"stdout","time":5515.316481032,"data":"  [convnext_tiny__clean__pre__wce__s1] ep15 loss=0.0191 val_acc=0.9231 val_f1=0.9276\n"}
+,{"stream_name":"stdout","time":5520.911170784,"data":"DONE convnext_tiny__clean__pre__wce__s1: test_acc=0.8688 f1=0.9023 ece=0.089-\u003e0.045 border_acc=0.839 wall=227.0s\n"}
+,{"stream_name":"stderr","time":5522.575638917,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":5522.575681611,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":5536.632540548,"data":"  [convnext_tiny__clean__pre__wce__s2] ep01 loss=0.9413 val_acc=0.7579 val_f1=0.7318\n"}
+,{"stream_name":"stdout","time":5551.62952899,"data":"  [convnext_tiny__clean__pre__wce__s2] ep02 loss=0.5106 val_acc=0.8122 val_f1=0.8174\n"}
+,{"stream_name":"stdout","time":5566.556824973,"data":"  [convnext_tiny__clean__pre__wce__s2] ep03 loss=0.3789 val_acc=0.8394 val_f1=0.8628\n"}
+,{"stream_name":"stdout","time":5581.390181222,"data":"  [convnext_tiny__clean__pre__wce__s2] ep04 loss=0.3147 val_acc=0.8507 val_f1=0.8722\n"}
+,{"stream_name":"stdout","time":5596.147532232,"data":"  [convnext_tiny__clean__pre__wce__s2] ep05 loss=0.2638 val_acc=0.8235 val_f1=0.8396\n"}
+,{"stream_name":"stdout","time":5610.860473095,"data":"  [convnext_tiny__clean__pre__wce__s2] ep06 loss=0.2031 val_acc=0.8914 val_f1=0.9089\n"}
+,{"stream_name":"stdout","time":5625.63170463,"data":"  [convnext_tiny__clean__pre__wce__s2] ep07 loss=0.1634 val_acc=0.8869 val_f1=0.8926\n"}
+,{"stream_name":"stdout","time":5640.234876748,"data":"  [convnext_tiny__clean__pre__wce__s2] ep08 loss=0.1485 val_acc=0.9095 val_f1=0.9205\n"}
+,{"stream_name":"stdout","time":5654.964814446,"data":"  [convnext_tiny__clean__pre__wce__s2] ep09 loss=0.0919 val_acc=0.8937 val_f1=0.9098\n"}
+,{"stream_name":"stdout","time":5669.620369318,"data":"  [convnext_tiny__clean__pre__wce__s2] ep10 loss=0.0705 val_acc=0.9005 val_f1=0.9097\n"}
+,{"stream_name":"stdout","time":5684.175816453,"data":"  [convnext_tiny__clean__pre__wce__s2] ep11 loss=0.0446 val_acc=0.9027 val_f1=0.9118\n"}
+,{"stream_name":"stdout","time":5698.698598932,"data":"  [convnext_tiny__clean__pre__wce__s2] ep12 loss=0.0256 val_acc=0.9231 val_f1=0.9286\n"}
+,{"stream_name":"stdout","time":5713.249899343,"data":"  [convnext_tiny__clean__pre__wce__s2] ep13 loss=0.0268 val_acc=0.9186 val_f1=0.9281\n"}
+,{"stream_name":"stdout","time":5727.773389521,"data":"  [convnext_tiny__clean__pre__wce__s2] ep14 loss=0.0166 val_acc=0.9321 val_f1=0.9369\n"}
+,{"stream_name":"stdout","time":5742.30877349,"data":"  [convnext_tiny__clean__pre__wce__s2] ep15 loss=0.0162 val_acc=0.9276 val_f1=0.9316\n"}
+,{"stream_name":"stdout","time":5747.885936838,"data":"DONE convnext_tiny__clean__pre__wce__s2: test_acc=0.9163 f1=0.9306 ece=0.066-\u003e0.032 border_acc=0.871 wall=226.8s\n"}
+,{"stream_name":"stderr","time":5749.53571112,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":5749.535779643,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":5763.579613593,"data":"  [convnext_tiny__clean__pre__focal__s0] ep01 loss=0.4809 val_acc=0.7783 val_f1=0.7946\n"}
+,{"stream_name":"stdout","time":5778.496094014,"data":"  [convnext_tiny__clean__pre__focal__s0] ep02 loss=0.2031 val_acc=0.8145 val_f1=0.8341\n"}
+,{"stream_name":"stdout","time":5793.399819098,"data":"  [convnext_tiny__clean__pre__focal__s0] ep03 loss=0.1951 val_acc=0.7240 val_f1=0.7530\n"}
+,{"stream_name":"stdout","time":5808.101526062,"data":"  [convnext_tiny__clean__pre__focal__s0] ep04 loss=0.1224 val_acc=0.8054 val_f1=0.8309\n"}
+,{"stream_name":"stdout","time":5822.865920166,"data":"  [convnext_tiny__clean__pre__focal__s0] ep05 loss=0.1031 val_acc=0.8484 val_f1=0.8645\n"}
+,{"stream_name":"stdout","time":5837.652967868,"data":"  [convnext_tiny__clean__pre__focal__s0] ep06 loss=0.0853 val_acc=0.8552 val_f1=0.8866\n"}
+,{"stream_name":"stdout","time":5852.375271913,"data":"  [convnext_tiny__clean__pre__focal__s0] ep07 loss=0.0708 val_acc=0.8620 val_f1=0.8767\n"}
+,{"stream_name":"stdout","time":5866.986713792,"data":"  [convnext_tiny__clean__pre__focal__s0] ep08 loss=0.0753 val_acc=0.9005 val_f1=0.9105\n"}
+,{"stream_name":"stdout","time":5881.653298088,"data":"  [convnext_tiny__clean__pre__focal__s0] ep09 loss=0.0487 val_acc=0.8688 val_f1=0.8809\n"}
+,{"stream_name":"stdout","time":5896.242657003,"data":"  [convnext_tiny__clean__pre__focal__s0] ep10 loss=0.0375 val_acc=0.9005 val_f1=0.9148\n"}
+,{"stream_name":"stdout","time":5910.908544482,"data":"  [convnext_tiny__clean__pre__focal__s0] ep11 loss=0.0248 val_acc=0.8937 val_f1=0.9157\n"}
+,{"stream_name":"stdout","time":5925.54482135,"data":"  [convnext_tiny__clean__pre__focal__s0] ep12 loss=0.0170 val_acc=0.9072 val_f1=0.9230\n"}
+,{"stream_name":"stdout","time":5940.146614568,"data":"  [convnext_tiny__clean__pre__focal__s0] ep13 loss=0.0127 val_acc=0.9140 val_f1=0.9270\n"}
+,{"stream_name":"stdout","time":5954.70627126,"data":"  [convnext_tiny__clean__pre__focal__s0] ep14 loss=0.0089 val_acc=0.9186 val_f1=0.9271\n"}
+,{"stream_name":"stdout","time":5969.290625703,"data":"  [convnext_tiny__clean__pre__focal__s0] ep15 loss=0.0077 val_acc=0.9186 val_f1=0.9271\n"}
+,{"stream_name":"stdout","time":5974.968825696,"data":"DONE convnext_tiny__clean__pre__focal__s0: test_acc=0.9231 f1=0.9450 ece=0.021-\u003e0.030 border_acc=0.885 wall=226.9s\n"}
+,{"stream_name":"stderr","time":5976.567664517,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":5976.567710875,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":5990.675099066,"data":"  [convnext_tiny__clean__pre__focal__s1] ep01 loss=0.4934 val_acc=0.7579 val_f1=0.7311\n"}
+,{"stream_name":"stdout","time":6005.681899953,"data":"  [convnext_tiny__clean__pre__focal__s1] ep02 loss=0.2173 val_acc=0.7964 val_f1=0.8128\n"}
+,{"stream_name":"stdout","time":6020.631126963,"data":"  [convnext_tiny__clean__pre__focal__s1] ep03 loss=0.1741 val_acc=0.8462 val_f1=0.8572\n"}
+,{"stream_name":"stdout","time":6035.502827941,"data":"  [convnext_tiny__clean__pre__focal__s1] ep04 loss=0.1266 val_acc=0.7217 val_f1=0.7532\n"}
+,{"stream_name":"stdout","time":6050.124878705,"data":"  [convnext_tiny__clean__pre__focal__s1] ep05 loss=0.1010 val_acc=0.7647 val_f1=0.8065\n"}
+,{"stream_name":"stdout","time":6064.822339873,"data":"  [convnext_tiny__clean__pre__focal__s1] ep06 loss=0.0939 val_acc=0.8348 val_f1=0.8574\n"}
+,{"stream_name":"stdout","time":6079.567041974,"data":"  [convnext_tiny__clean__pre__focal__s1] ep07 loss=0.0685 val_acc=0.8756 val_f1=0.8878\n"}
+,{"stream_name":"stdout","time":6094.214973787,"data":"  [convnext_tiny__clean__pre__focal__s1] ep08 loss=0.0472 val_acc=0.8778 val_f1=0.8872\n"}
+,{"stream_name":"stdout","time":6108.802759826,"data":"  [convnext_tiny__clean__pre__focal__s1] ep09 loss=0.0434 val_acc=0.8869 val_f1=0.9025\n"}
+,{"stream_name":"stdout","time":6123.466503799,"data":"  [convnext_tiny__clean__pre__focal__s1] ep10 loss=0.0385 val_acc=0.9276 val_f1=0.9310\n"}
+,{"stream_name":"stdout","time":6138.072422849,"data":"  [convnext_tiny__clean__pre__focal__s1] ep11 loss=0.0258 val_acc=0.8959 val_f1=0.9192\n"}
+,{"stream_name":"stdout","time":6152.587775512,"data":"  [convnext_tiny__clean__pre__focal__s1] ep12 loss=0.0191 val_acc=0.9276 val_f1=0.9324\n"}
+,{"stream_name":"stdout","time":6167.210337279,"data":"  [convnext_tiny__clean__pre__focal__s1] ep13 loss=0.0123 val_acc=0.9163 val_f1=0.9297\n"}
+,{"stream_name":"stdout","time":6181.695293994,"data":"  [convnext_tiny__clean__pre__focal__s1] ep14 loss=0.0111 val_acc=0.9253 val_f1=0.9376\n"}
+,{"stream_name":"stdout","time":6196.31670448,"data":"  [convnext_tiny__clean__pre__focal__s1] ep15 loss=0.0092 val_acc=0.9231 val_f1=0.9347\n"}
+,{"stream_name":"stdout","time":6201.927061501,"data":"DONE convnext_tiny__clean__pre__focal__s1: test_acc=0.9095 f1=0.9300 ece=0.028-\u003e0.020 border_acc=0.869 wall=226.8s\n"}
+,{"stream_name":"stderr","time":6203.585686021,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":6203.585725875,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":6217.651746308,"data":"  [convnext_tiny__clean__pre__focal__s2] ep01 loss=0.5338 val_acc=0.7896 val_f1=0.8020\n"}
+,{"stream_name":"stdout","time":6232.623354845,"data":"  [convnext_tiny__clean__pre__focal__s2] ep02 loss=0.2041 val_acc=0.6833 val_f1=0.7087\n"}
+,{"stream_name":"stdout","time":6247.328157017,"data":"  [convnext_tiny__clean__pre__focal__s2] ep03 loss=0.1621 val_acc=0.7670 val_f1=0.7950\n"}
+,{"stream_name":"stdout","time":6261.973663192,"data":"  [convnext_tiny__clean__pre__focal__s2] ep04 loss=0.1385 val_acc=0.8348 val_f1=0.8391\n"}
+,{"stream_name":"stdout","time":6276.839357836,"data":"  [convnext_tiny__clean__pre__focal__s2] ep05 loss=0.1017 val_acc=0.8688 val_f1=0.8884\n"}
+,{"stream_name":"stdout","time":6291.656133443,"data":"  [convnext_tiny__clean__pre__focal__s2] ep06 loss=0.0878 val_acc=0.8620 val_f1=0.8663\n"}
+,{"stream_name":"stdout","time":6306.314735969,"data":"  [convnext_tiny__clean__pre__focal__s2] ep07 loss=0.0720 val_acc=0.8665 val_f1=0.8869\n"}
+,{"stream_name":"stdout","time":6321.015262828,"data":"  [convnext_tiny__clean__pre__focal__s2] ep08 loss=0.0623 val_acc=0.8846 val_f1=0.8961\n"}
+,{"stream_name":"stdout","time":6335.741068318,"data":"  [convnext_tiny__clean__pre__focal__s2] ep09 loss=0.0454 val_acc=0.9072 val_f1=0.9251\n"}
+,{"stream_name":"stdout","time":6350.415849262,"data":"  [convnext_tiny__clean__pre__focal__s2] ep10 loss=0.0284 val_acc=0.9050 val_f1=0.9156\n"}
+,{"stream_name":"stdout","time":6364.992448881,"data":"  [convnext_tiny__clean__pre__focal__s2] ep11 loss=0.0232 val_acc=0.9095 val_f1=0.9245\n"}
+,{"stream_name":"stdout","time":6379.518298682,"data":"  [convnext_tiny__clean__pre__focal__s2] ep12 loss=0.0170 val_acc=0.9208 val_f1=0.9342\n"}
+,{"stream_name":"stdout","time":6394.140629545,"data":"  [convnext_tiny__clean__pre__focal__s2] ep13 loss=0.0103 val_acc=0.9163 val_f1=0.9244\n"}
+,{"stream_name":"stdout","time":6408.571188584,"data":"  [convnext_tiny__clean__pre__focal__s2] ep14 loss=0.0077 val_acc=0.9253 val_f1=0.9319\n"}
+,{"stream_name":"stdout","time":6423.062824951,"data":"  [convnext_tiny__clean__pre__focal__s2] ep15 loss=0.0065 val_acc=0.9186 val_f1=0.9258\n"}
+,{"stream_name":"stdout","time":6428.588413671,"data":"DONE convnext_tiny__clean__pre__focal__s2: test_acc=0.9231 f1=0.9378 ece=0.032-\u003e0.034 border_acc=0.878 wall=226.5s\n"}
+,{"stream_name":"stderr","time":6429.854609628,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":6429.854659132,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":6438.545577961,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep01 loss=2.2008 val_acc=0.7071 val_f1=0.6890\n"}
+,{"stream_name":"stdout","time":6447.654440236,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep02 loss=0.8995 val_acc=0.7963 val_f1=0.8139\n"}
+,{"stream_name":"stdout","time":6456.998784329,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep03 loss=0.6245 val_acc=0.8169 val_f1=0.8259\n"}
+,{"stream_name":"stdout","time":6466.148159582,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep04 loss=0.5464 val_acc=0.8032 val_f1=0.8316\n"}
+,{"stream_name":"stdout","time":6475.488832666,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep05 loss=0.4381 val_acc=0.8032 val_f1=0.8287\n"}
+,{"stream_name":"stdout","time":6484.726912362,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep06 loss=0.3770 val_acc=0.8375 val_f1=0.8643\n"}
+,{"stream_name":"stdout","time":6493.908104972,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep07 loss=0.3378 val_acc=0.8581 val_f1=0.8834\n"}
+,{"stream_name":"stdout","time":6503.090972063,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep08 loss=0.2753 val_acc=0.8719 val_f1=0.8896\n"}
+,{"stream_name":"stdout","time":6512.183228046,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep09 loss=0.2304 val_acc=0.8741 val_f1=0.8961\n"}
+,{"stream_name":"stdout","time":6521.420157417,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep10 loss=0.2168 val_acc=0.8650 val_f1=0.8874\n"}
+,{"stream_name":"stdout","time":6530.684984421,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep11 loss=0.1796 val_acc=0.8764 val_f1=0.9046\n"}
+,{"stream_name":"stdout","time":6539.832675192,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep12 loss=0.1629 val_acc=0.8833 val_f1=0.9122\n"}
+,{"stream_name":"stdout","time":6549.206945145,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep13 loss=0.1479 val_acc=0.8764 val_f1=0.9032\n"}
+,{"stream_name":"stdout","time":6558.578815072,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep14 loss=0.1396 val_acc=0.8787 val_f1=0.9089\n"}
+,{"stream_name":"stdout","time":6567.801460385,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s0] ep15 loss=0.1411 val_acc=0.8810 val_f1=0.9073\n"}
+,{"stream_name":"stderr","time":6571.856252462,"data":"/kaggle/src/script.py:382: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":6571.856296614,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stdout","time":6572.90565136,"data":"DONE mobilenetv2_100__naive_rand__pre__ce__s0: test_acc=0.8467 f1=0.8598 ece=0.093-\u003e0.058 border_acc=0.741 wall=144.1s\n"}
+,{"stream_name":"stderr","time":6574.103340952,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":6574.103397359,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":6582.674224237,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep01 loss=2.0013 val_acc=0.6453 val_f1=0.6186\n"}
+,{"stream_name":"stdout","time":6591.930844331,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep02 loss=0.8899 val_acc=0.7712 val_f1=0.7866\n"}
+,{"stream_name":"stdout","time":6601.131915201,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep03 loss=0.6272 val_acc=0.8169 val_f1=0.8338\n"}
+,{"stream_name":"stdout","time":6610.337340253,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep04 loss=0.5122 val_acc=0.7895 val_f1=0.8015\n"}
+,{"stream_name":"stdout","time":6619.462701375,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep05 loss=0.4282 val_acc=0.8124 val_f1=0.8274\n"}
+,{"stream_name":"stdout","time":6628.59816176,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep06 loss=0.3897 val_acc=0.8535 val_f1=0.8744\n"}
+,{"stream_name":"stdout","time":6637.787691151,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep07 loss=0.2996 val_acc=0.8696 val_f1=0.8903\n"}
+,{"stream_name":"stdout","time":6646.947289548,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep08 loss=0.2723 val_acc=0.8558 val_f1=0.8849\n"}
+,{"stream_name":"stdout","time":6656.214501739,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep09 loss=0.2289 val_acc=0.8764 val_f1=0.8981\n"}
+,{"stream_name":"stdout","time":6665.401675037,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep10 loss=0.2325 val_acc=0.8810 val_f1=0.9023\n"}
+,{"stream_name":"stdout","time":6674.574514577,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep11 loss=0.1931 val_acc=0.8627 val_f1=0.8912\n"}
+,{"stream_name":"stdout","time":6683.825833721,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep12 loss=0.1854 val_acc=0.8650 val_f1=0.8918\n"}
+,{"stream_name":"stdout","time":6692.926812814,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep13 loss=0.1626 val_acc=0.8764 val_f1=0.9057\n"}
+,{"stream_name":"stdout","time":6701.996602739,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep14 loss=0.1616 val_acc=0.8719 val_f1=0.9005\n"}
+,{"stream_name":"stdout","time":6711.072447275,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s1] ep15 loss=0.1500 val_acc=0.8719 val_f1=0.8977\n"}
+,{"stream_name":"stdout","time":6715.135829422,"data":"DONE mobilenetv2_100__naive_rand__pre__ce__s1: test_acc=0.8558 f1=0.8789 ece=0.068-\u003e0.046 border_acc=0.764 wall=142.1s\n"}
+,{"stream_name":"stderr","time":6716.36718782,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":6716.367235846,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":6724.910980782,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep01 loss=2.1404 val_acc=0.6819 val_f1=0.6465\n"}
+,{"stream_name":"stdout","time":6734.154797432,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep02 loss=0.9567 val_acc=0.7666 val_f1=0.7771\n"}
+,{"stream_name":"stdout","time":6743.374284233,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep03 loss=0.6842 val_acc=0.7918 val_f1=0.7932\n"}
+,{"stream_name":"stdout","time":6752.5801358,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep04 loss=0.5077 val_acc=0.8238 val_f1=0.8430\n"}
+,{"stream_name":"stdout","time":6761.702100541,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep05 loss=0.4496 val_acc=0.8673 val_f1=0.8846\n"}
+,{"stream_name":"stdout","time":6770.831940301,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep06 loss=0.3333 val_acc=0.8490 val_f1=0.8700\n"}
+,{"stream_name":"stdout","time":6779.971073306,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep07 loss=0.2925 val_acc=0.8741 val_f1=0.8865\n"}
+,{"stream_name":"stdout","time":6789.209461972,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep08 loss=0.2531 val_acc=0.8467 val_f1=0.8716\n"}
+,{"stream_name":"stdout","time":6798.424710801,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep09 loss=0.2214 val_acc=0.8924 val_f1=0.9126\n"}
+,{"stream_name":"stdout","time":6807.522396318,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep10 loss=0.1935 val_acc=0.8719 val_f1=0.8942\n"}
+,{"stream_name":"stdout","time":6816.613614459,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep11 loss=0.1882 val_acc=0.8947 val_f1=0.9140\n"}
+,{"stream_name":"stdout","time":6825.722773829,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep12 loss=0.1563 val_acc=0.8902 val_f1=0.9104\n"}
+,{"stream_name":"stdout","time":6834.829690671,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep13 loss=0.1510 val_acc=0.8902 val_f1=0.9084\n"}
+,{"stream_name":"stdout","time":6844.08653787,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep14 loss=0.1443 val_acc=0.8879 val_f1=0.9062\n"}
+,{"stream_name":"stdout","time":6853.244038985,"data":"  [mobilenetv2_100__naive_rand__pre__ce__s2] ep15 loss=0.1261 val_acc=0.8947 val_f1=0.9155\n"}
+,{"stream_name":"stdout","time":6857.335582312,"data":"DONE mobilenetv2_100__naive_rand__pre__ce__s2: test_acc=0.8558 f1=0.8760 ece=0.083-\u003e0.051 border_acc=0.748 wall=142.0s\n"}
+,{"stream_name":"stderr","time":6859.114651938,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":6859.114696075,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":6873.417585942,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep01 loss=0.9147 val_acc=0.7597 val_f1=0.7714\n"}
+,{"stream_name":"stdout","time":6888.715923024,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep02 loss=0.5208 val_acc=0.8833 val_f1=0.9026\n"}
+,{"stream_name":"stdout","time":6903.849536469,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep03 loss=0.3953 val_acc=0.8238 val_f1=0.8403\n"}
+,{"stream_name":"stdout","time":6918.795362106,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep04 loss=0.3267 val_acc=0.8444 val_f1=0.8787\n"}
+,{"stream_name":"stdout","time":6933.615947332,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep05 loss=0.2556 val_acc=0.8924 val_f1=0.9173\n"}
+,{"stream_name":"stdout","time":6948.562941914,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep06 loss=0.2107 val_acc=0.8856 val_f1=0.9056\n"}
+,{"stream_name":"stdout","time":6963.430857968,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep07 loss=0.2192 val_acc=0.8696 val_f1=0.8939\n"}
+,{"stream_name":"stdout","time":6978.311747002,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep08 loss=0.1660 val_acc=0.9039 val_f1=0.9238\n"}
+,{"stream_name":"stdout","time":6993.309143873,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep09 loss=0.1179 val_acc=0.9245 val_f1=0.9417\n"}
+,{"stream_name":"stdout","time":7008.140855166,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep10 loss=0.0912 val_acc=0.9199 val_f1=0.9376\n"}
+,{"stream_name":"stdout","time":7022.898205401,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep11 loss=0.0620 val_acc=0.9268 val_f1=0.9430\n"}
+,{"stream_name":"stdout","time":7037.679456069,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep12 loss=0.0363 val_acc=0.9314 val_f1=0.9481\n"}
+,{"stream_name":"stdout","time":7052.404150446,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep13 loss=0.0462 val_acc=0.9405 val_f1=0.9532\n"}
+,{"stream_name":"stdout","time":7067.042949476,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep14 loss=0.0412 val_acc=0.9359 val_f1=0.9501\n"}
+,{"stream_name":"stdout","time":7081.742178741,"data":"  [convnext_tiny__naive_rand__pre__ce__s0] ep15 loss=0.0356 val_acc=0.9336 val_f1=0.9485\n"}
+,{"stream_name":"stderr","time":7087.473620742,"data":"/kaggle/src/script.py:382: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":7087.47366641,"data":"  torch.onnx.export(m_cpu, torch.randn(1, 3, 224, 224), str(op), opset_version=17,\n"}
+,{"stream_name":"stdout","time":7092.333112875,"data":"DONE convnext_tiny__naive_rand__pre__ce__s0: test_acc=0.9199 f1=0.9287 ece=0.068-\u003e0.041 border_acc=0.867 wall=234.8s\n"}
+,{"stream_name":"stderr","time":7094.036146247,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":7094.03618428,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":7108.345921978,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep01 loss=0.9335 val_acc=0.7529 val_f1=0.7763\n"}
+,{"stream_name":"stdout","time":7123.953049099,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep02 loss=0.4787 val_acc=0.8650 val_f1=0.8803\n"}
+,{"stream_name":"stdout","time":7139.222827573,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep03 loss=0.3775 val_acc=0.8650 val_f1=0.8885\n"}
+,{"stream_name":"stdout","time":7154.256213089,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep04 loss=0.3211 val_acc=0.7689 val_f1=0.8168\n"}
+,{"stream_name":"stdout","time":7169.117979058,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep05 loss=0.2737 val_acc=0.8879 val_f1=0.9181\n"}
+,{"stream_name":"stdout","time":7183.997782549,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep06 loss=0.2272 val_acc=0.9108 val_f1=0.9313\n"}
+,{"stream_name":"stdout","time":7199.005643438,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep07 loss=0.1842 val_acc=0.9085 val_f1=0.9341\n"}
+,{"stream_name":"stdout","time":7213.970662014,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep08 loss=0.1368 val_acc=0.8993 val_f1=0.9190\n"}
+,{"stream_name":"stdout","time":7228.83804876,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep09 loss=0.1406 val_acc=0.8993 val_f1=0.9223\n"}
+,{"stream_name":"stdout","time":7243.743537315,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep10 loss=0.1004 val_acc=0.9336 val_f1=0.9495\n"}
+,{"stream_name":"stdout","time":7258.641560982,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep11 loss=0.0707 val_acc=0.9336 val_f1=0.9516\n"}
+,{"stream_name":"stdout","time":7273.486489093,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep12 loss=0.0524 val_acc=0.9382 val_f1=0.9537\n"}
+,{"stream_name":"stdout","time":7288.338881055,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep13 loss=0.0218 val_acc=0.9474 val_f1=0.9611\n"}
+,{"stream_name":"stdout","time":7303.215411423,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep14 loss=0.0197 val_acc=0.9451 val_f1=0.9595\n"}
+,{"stream_name":"stdout","time":7317.906118448,"data":"  [convnext_tiny__naive_rand__pre__ce__s1] ep15 loss=0.0172 val_acc=0.9474 val_f1=0.9611\n"}
+,{"stream_name":"stdout","time":7323.516253267,"data":"DONE convnext_tiny__naive_rand__pre__ce__s1: test_acc=0.9062 f1=0.9180 ece=0.081-\u003e0.040 border_acc=0.865 wall=231.0s\n"}
+,{"stream_name":"stderr","time":7325.206242921,"data":"/kaggle/src/script.py:324: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":7325.20630371,"data":"  scaler.step(opt); scaler.update(); sched.step()\n"}
+,{"stream_name":"stdout","time":7339.468105854,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep01 loss=0.9224 val_acc=0.7735 val_f1=0.8168\n"}
+,{"stream_name":"stdout","time":7354.681793207,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep02 loss=0.5300 val_acc=0.8032 val_f1=0.8267\n"}
+,{"stream_name":"stdout","time":7369.897607958,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep03 loss=0.3744 val_acc=0.8444 val_f1=0.8671\n"}
+,{"stream_name":"stdout","time":7384.936583505,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep04 loss=0.2862 val_acc=0.8581 val_f1=0.8831\n"}
+,{"stream_name":"stdout","time":7399.915246142,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep05 loss=0.3054 val_acc=0.9062 val_f1=0.9289\n"}
+,{"stream_name":"stdout","time":7414.893896768,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep06 loss=0.2203 val_acc=0.8924 val_f1=0.9169\n"}
+,{"stream_name":"stdout","time":7429.782506437,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep07 loss=0.2026 val_acc=0.9062 val_f1=0.9097\n"}
+,{"stream_name":"stdout","time":7444.627471243,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep08 loss=0.1576 val_acc=0.9199 val_f1=0.9356\n"}
+,{"stream_name":"stdout","time":7459.546309236,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep09 loss=0.1285 val_acc=0.8947 val_f1=0.9185\n"}
+,{"stream_name":"stdout","time":7474.354781415,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep10 loss=0.1394 val_acc=0.9062 val_f1=0.9314\n"}
+,{"stream_name":"stdout","time":7489.217826116,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep11 loss=0.0842 val_acc=0.9039 val_f1=0.9254\n"}
+,{"stream_name":"stdout","time":7504.048275675,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep12 loss=0.0368 val_acc=0.9130 val_f1=0.9339\n"}
+,{"stream_name":"stdout","time":7518.739222251,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep13 loss=0.0411 val_acc=0.9245 val_f1=0.9436\n"}
+,{"stream_name":"stdout","time":7533.531141825,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep14 loss=0.0361 val_acc=0.9245 val_f1=0.9455\n"}
+,{"stream_name":"stdout","time":7548.310231118,"data":"  [convnext_tiny__naive_rand__pre__ce__s2] ep15 loss=0.0247 val_acc=0.9291 val_f1=0.9487\n"}
+,{"stream_name":"stdout","time":7553.925764594,"data":"DONE convnext_tiny__naive_rand__pre__ce__s2: test_acc=0.9176 f1=0.9233 ece=0.070-\u003e0.025 border_acc=0.856 wall=230.2s\n"}
+,{"stream_name":"stdout","time":7554.127889301,"data":"\n"}
+,{"stream_name":"stdout","time":7554.127934219,"data":"=== [4] AGGREGATED BENCHMARK SUMMARY ===\n"}
+,{"stream_name":"stdout","time":7554.141055368,"data":"      split                         arch  pretrain  loss  seeds  params_m  acc_mean  acc_std  f1_mean  f1_std  bacc_mean  auc_mean  ece_mean  ece_T_mean  border_mean  center_mean  onnx_mb  onnx_ms\n"}
+,{"stream_name":"stdout","time":7554.141082232,"data":"clean_group                convnext_tiny      True    ce      3     27.82    0.9035   0.0057   0.9200  0.0030     0.9210    0.9871    0.0770      0.0301       0.8688       0.8710   106.21    55.58\n"}
+,{"stream_name":"stdout","time":7554.141086844,"data":"clean_group                convnext_tiny      True focal      3     27.82    0.9186   0.0078   0.9376  0.0075     0.9384    0.9892    0.0270      0.0280       0.8771       0.8846      NaN      NaN\n"}
+,{"stream_name":"stdout","time":7554.141100002,"data":"clean_group                convnext_tiny      True   wce      3     27.82    0.8974   0.0252   0.9209  0.0161     0.9239    0.9861    0.0726      0.0315       0.8627       0.8718      NaN      NaN\n"}
+,{"stream_name":"stdout","time":7554.141102826,"data":"clean_group              efficientnet_b0      True    ce      3      4.01    0.8771   0.0079   0.8980  0.0087     0.8996    0.9839    0.0852      0.0398       0.7263       0.8544    15.29     9.02\n"}
+,{"stream_name":"stdout","time":7554.141105312,"data":"clean_group              mobilenetv2_100     False    ce      3      2.23    0.7293   0.0227   0.7326  0.0216     0.7267    0.9385    0.0488      0.0499       0.5369       0.6191      NaN      NaN\n"}
+,{"stream_name":"stdout","time":7554.141107804,"data":"clean_group              mobilenetv2_100      True    ce      3      2.23    0.8597   0.0136   0.8775  0.0093     0.8807    0.9793    0.0689      0.0436       0.7896       0.8371     8.48     8.91\n"}
+,{"stream_name":"stdout","time":7554.141110265,"data":"clean_group              mobilenetv2_100      True focal      3      2.23    0.8416   0.0104   0.8617  0.0066     0.8694    0.9748    0.0308      0.0302       0.7903       0.7941      NaN      NaN\n"}
+,{"stream_name":"stdout","time":7554.141112789,"data":"clean_group              mobilenetv2_100      True   wce      3      2.23    0.8477   0.0102   0.8641  0.0108     0.8758    0.9780    0.0781      0.0362       0.7971       0.8235      NaN      NaN\n"}
+,{"stream_name":"stdout","time":7554.141115231,"data":"clean_group                     resnet50     False    ce      3     23.52    0.7624   0.0082   0.7776  0.0111     0.7645    0.9613    0.0562      0.0502       0.5671       0.7768      NaN      NaN\n"}
+,{"stream_name":"stdout","time":7554.14111855,"data":"clean_group                     resnet50      True    ce      3     23.52    0.8492   0.0107   0.8600  0.0173     0.8665    0.9763    0.0535      0.0301       0.7911       0.8085    89.64    38.27\n"}
+,{"stream_name":"stdout","time":7554.141135751,"data":"clean_group swin_tiny_patch4_window7_224      True    ce      3     27.52    0.9238   0.0052   0.9414  0.0046     0.9396    0.9906    0.0473      0.0309       0.8982       0.8786   107.58   116.38\n"}
+,{"stream_name":"stdout","time":7554.141139897,"data":" naive_rand                convnext_tiny      True    ce      3     27.82    0.9146   0.0074   0.9233  0.0054     0.9201    0.9909    0.0730      0.0354       0.8627       0.8894   106.21    55.30\n"}
+,{"stream_name":"stdout","time":7554.141144277,"data":" naive_rand              mobilenetv2_100      True    ce      3      2.23    0.8528   0.0053   0.8715  0.0103     0.8754    0.9797    0.0813      0.0516       0.7513       0.8208     8.48     5.03\n"}
+,{"stream_name":"stdout","time":7562.109198211,"data":"\n"}
+,{"stream_name":"stdout","time":7562.109285425,"data":"=== K2 BENCHMARK COMPLETE === {'raw_total': 3058, 'unique_groups': 2941, 'dup_cluster_imgs': 177, 'cos_thr_used': 0.955, 'naive_split_leaked_cluster_imgs': 106, 'best_cnn_gradcam': 'convnext_tiny', 'total_runs': 39, 'total_elapsed_sec': 7539.1}\n"}
+,{"stream_name":"stderr","time":7570.754228464,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7570.75427842,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7571.023802216,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7571.023853267,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7571.850894361,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7573.086210541,"data":"[NbConvertApp] Writing 484266 bytes to __results__.html\n"}
+]
