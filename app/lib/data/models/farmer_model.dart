@@ -1,3 +1,6 @@
+import '../../core/utils/flexible_parsing.dart';
+import 'crop_model.dart';
+
 /// Matches the Farmers table from the shared DB schema:
 /// id, user_id, name, phone, gps_lat, gps_lng, farm_size,
 /// soil_ph, soil_n, soil_p, soil_k, soil_tested_on
@@ -13,6 +16,16 @@ class FarmerProfile {
   final double? soilP;
   final double? soilK;
   final DateTime? soilTestedOn;
+  // NEW (backend change required): location text + farming practice.
+  final String village;
+  final String district;
+  final String state;
+  final String farmingType; // conventional | organic | natural | integrated
+  final String irrigationMethod; // rainfed | drip | sprinkler | flood | canal | borewell
+
+  /// True once the farmer has filled the farm setup form.
+  bool get isFarmSetupComplete =>
+      farmSize != null && farmingType.isNotEmpty && irrigationMethod.isNotEmpty;
 
   FarmerProfile({
     required this.id,
@@ -26,36 +39,52 @@ class FarmerProfile {
     this.soilP,
     this.soilK,
     this.soilTestedOn,
+    this.village = '',
+    this.district = '',
+    this.state = '',
+    this.farmingType = '',
+    this.irrigationMethod = '',
   });
 
   factory FarmerProfile.fromJson(Map<String, dynamic> json) => FarmerProfile(
         id: json['id'] as int,
         name: json['name'] as String? ?? '',
         phone: json['phone'] as String? ?? '',
-        gpsLat: (json['gps_lat'] as num?)?.toDouble(),
-        gpsLng: (json['gps_lng'] as num?)?.toDouble(),
-        farmSize: (json['farm_size'] as num?)?.toDouble(),
-        soilPh: (json['soil_ph'] as num?)?.toDouble(),
-        soilN: (json['soil_n'] as num?)?.toDouble(),
-        soilP: (json['soil_p'] as num?)?.toDouble(),
-        soilK: (json['soil_k'] as num?)?.toDouble(),
+        gpsLat: parseFlexibleDouble(json['gps_lat']),
+        gpsLng: parseFlexibleDouble(json['gps_lng']),
+        farmSize: parseFlexibleDouble(json['farm_size']),
+        soilPh: parseFlexibleDouble(json['soil_ph']),
+        soilN: parseFlexibleDouble(json['soil_n']),
+        soilP: parseFlexibleDouble(json['soil_p']),
+        soilK: parseFlexibleDouble(json['soil_k']),
         soilTestedOn: json['soil_tested_on'] != null
             ? DateTime.tryParse(json['soil_tested_on'] as String)
             : null,
+        village: json['village'] as String? ?? '',
+        district: json['district'] as String? ?? '',
+        state: json['state'] as String? ?? '',
+        farmingType: json['farming_type'] as String? ?? '',
+        irrigationMethod: json['irrigation_method'] as String? ?? '',
       );
 
   /// For PUT /api/farmer/profile/ — only send fields that changed if
   /// possible; this sends everything for simplicity.
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'phone': phone,
-        if (gpsLat != null) 'gps_lat': gpsLat,
-        if (gpsLng != null) 'gps_lng': gpsLng,
-        if (farmSize != null) 'farm_size': farmSize,
-        if (soilPh != null) 'soil_ph': soilPh,
-        if (soilN != null) 'soil_n': soilN,
-        if (soilP != null) 'soil_p': soilP,
-        if (soilK != null) 'soil_k': soilK,
+        // name/phone are read-only on the backend (they live on the User
+        // record), so they are intentionally not sent.
+        // Rounded to the DB's DecimalField precision (gps 6dp, everything else 2dp).
+        if (gpsLat != null) 'gps_lat': _round(gpsLat!, 6),
+        if (gpsLng != null) 'gps_lng': _round(gpsLng!, 6),
+        if (farmSize != null) 'farm_size': _round(farmSize!, 2),
+        if (soilPh != null) 'soil_ph': _round(soilPh!, 2),
+        if (soilN != null) 'soil_n': _round(soilN!, 2),
+        if (soilP != null) 'soil_p': _round(soilP!, 2),
+        if (soilK != null) 'soil_k': _round(soilK!, 2),
+        if (village.isNotEmpty) 'village': village,
+        if (district.isNotEmpty) 'district': district,
+        if (state.isNotEmpty) 'state': state,
+        if (farmingType.isNotEmpty) 'farming_type': farmingType,
+        if (irrigationMethod.isNotEmpty) 'irrigation_method': irrigationMethod,
       };
 }
 
@@ -68,6 +97,10 @@ class FarmerCropPlan {
   final DateTime sowingDate;
   final String status; // "active" | "completed"
   final DateTime createdAt;
+  final double? landAreaAcres;
+  final DateTime? expectedHarvestDate;
+  /// Populated by GET /api/farmer/plans/{id}/ (empty in the list endpoint).
+  final List<CropStage> stages;
 
   FarmerCropPlan({
     required this.id,
@@ -76,6 +109,9 @@ class FarmerCropPlan {
     required this.sowingDate,
     required this.status,
     required this.createdAt,
+    this.landAreaAcres,
+    this.expectedHarvestDate,
+    this.stages = const [],
   });
 
   bool get isActive => status == 'active';
@@ -93,6 +129,13 @@ class FarmerCropPlan {
       sowingDate: DateTime.parse(json['sowing_date'] as String),
       status: json['status'] as String,
       createdAt: DateTime.parse(json['created_at'] as String),
+      landAreaAcres: parseFlexibleDouble(json['land_area_acres']),
+      expectedHarvestDate: json['expected_harvest_date'] != null
+          ? DateTime.tryParse(json['expected_harvest_date'] as String)
+          : null,
+      stages: (json['stages'] as List<dynamic>? ?? [])
+          .map((e) => CropStage.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -106,3 +149,6 @@ class FarmerCropPlan {
         'sowing_date': sowingDate.toIso8601String().split('T').first,
       };
 }
+
+double _round(double v, int places) =>
+    double.parse(v.toStringAsFixed(places));

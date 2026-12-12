@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/app_back_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:dio/dio.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../core/network/api_envelope.dart';
+import '../../../core/network/api_helpers.dart';
 
 /// POST /api/accounts/register/ — role is fixed to "farmer" here since
 /// this is the farmer-facing app; survey officers/admins are created via
@@ -63,7 +65,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           DioExceptionType.receiveTimeout ||
           DioExceptionType.sendTimeout =>
             'Server is taking too long to respond. Try again.',
-          _ => 'Network error: ${e.message ?? e.type}',
+          // 400/401 etc: show the backend's real message (e.g. "No active account
+          // found with the given credentials", "user with this email already exists").
+          _ => extractApiErrorMessage(e),
         };
       });
     } catch (e) {
@@ -87,7 +91,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Create account')),
+      appBar: AppBar(
+        leading: const AppBackButton(fallbackRoute: '/login'),
+        title: const Text('Create account'),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -149,7 +156,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 12),
               TextButton(
-                onPressed: () => context.go('/login'),
+                onPressed: () => context.canPop() ? context.pop() : context.go('/login'),
                 child: const Text('Already have an account? Log in'),
               ),
             ],

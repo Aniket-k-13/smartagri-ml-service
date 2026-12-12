@@ -66,7 +66,11 @@ class AuthRepository {
       'phone_number': phoneNumber,
       'role': role,
     });
-    ApiEnvelope.unwrap(_expectJsonMap(res.data));
+    // Register returns the created user as a RAW object with HTTP 201 --
+    // NOT the {success, data} envelope. Success is the status code itself,
+    // so there is nothing to unwrap (unwrapping used to throw here even
+    // though the account had been created).
+    _expectJsonMap(res.data);
   }
 
   /// POST /api/accounts/login/ — this endpoint is NOT wrapped in the
@@ -78,18 +82,34 @@ class AuthRepository {
       'password': password,
     });
     final json = _expectJsonMap(res.data);
-    final accessToken = json['access'] as String;
-    await ApiClient.instance.saveToken(accessToken);
-    // TODO: also persist json['refresh'] securely if you want silent
-    // re-auth via /api/accounts/login/refresh/ instead of forcing re-login.
+    // Store both tokens: the ApiClient uses the refresh token to renew the
+    // 60-minute access token silently instead of logging the farmer out.
+    await ApiClient.instance.saveSession(
+      access: json['access'] as String,
+      refresh: json['refresh'] as String?,
+    );
   }
 
   /// GET /api/accounts/me/ — call this after login/app-restart to check
   /// the token is still valid and to know who's logged in + their role.
   Future<CurrentUser> getCurrentUser() async {
     final res = await _dio.get(ApiEndpoints.me);
-    final data = ApiEnvelope.unwrap(_expectJsonMap(res.data)) as Map<String, dynamic>;
-    return CurrentUser.fromJson(data);
+    // GET /accounts/me/ is a plain DRF RetrieveUpdateAPIView: the user object
+    // comes back RAW, not wrapped in {success, data}.
+    return CurrentUser.fromJson(_expectJsonMap(res.data));
+  }
+
+  /// POST /api/accounts/change-password/ -- body {old_password, new_password}.
+  /// Returns a raw {"detail": ...} on success; a wrong old password comes back
+  /// as a 400 field error (use extractApiErrorMessage to display it).
+  Future<void> changePassword({
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    await _dio.post(ApiEndpoints.changePassword, data: {
+      'old_password': oldPassword,
+      'new_password': newPassword,
+    });
   }
 
   Future<void> logout() => ApiClient.instance.clearToken();

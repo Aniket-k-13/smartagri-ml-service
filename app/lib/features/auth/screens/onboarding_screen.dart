@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../data/repositories/auth_repository.dart';
 
 /// Matches the "Your farm, smarter." reference screen — full-bleed photo,
 /// dark scrim, headline, subtext, pill CTA.
@@ -12,10 +14,33 @@ import '../../../core/theme/app_theme.dart';
 /// needed — just add the file with this exact name and hot-restart.
 /// If the file is missing, this falls back to a flat color so the app
 /// never crashes on a missing asset during development.
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
   static const _backdropPath = 'assets/images/onboarding_farm.jpg';
+
+  @override
+  void initState() {
+    super.initState();
+    _restoreSession();
+  }
+
+  /// If the farmer logged in before, validate the stored session against
+  /// the backend (refreshing the token if needed) and skip straight home.
+  Future<void> _restoreSession() async {
+    try {
+      if (!await ApiClient.instance.hasSession()) return;
+      await AuthRepository().getCurrentUser();
+      if (mounted) context.go('/home');
+    } catch (_) {
+      // Offline or session expired — stay on onboarding / login.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +98,7 @@ class OnboardingScreen extends StatelessWidget {
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      onPressed: () => context.go('/login'),
+                      onPressed: () => context.push('/login'),
                       child: const Text('Get started'),
                     ),
                   ),

@@ -20,6 +20,14 @@ class FarmerRepository {
     return FarmerProfile.fromJson(data);
   }
 
+  /// PUT /api/farmer/profile/ with only the farm-setup fields (the backend
+  /// accepts partial updates).
+  Future<FarmerProfile> updateFarmSetup(Map<String, dynamic> fields) async {
+    final res = await _dio.put(ApiEndpoints.farmerProfile, data: fields);
+    final data = ApiEnvelope.unwrap(res.data as Map<String, dynamic>) as Map<String, dynamic>;
+    return FarmerProfile.fromJson(data);
+  }
+
   /// GET /api/farmer/plans/ — all crop plans for the logged-in farmer.
   Future<List<FarmerCropPlan>> fetchPlans() async {
     final res = await _dio.get(ApiEndpoints.farmerPlans);

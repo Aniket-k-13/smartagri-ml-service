@@ -11,6 +11,7 @@ class PlantObservation {
   final double? latitude;
   final double? longitude;
   final DateTime capturedAt;
+  final String? healthStatus;
 
   const PlantObservation({
     required this.imagePath,
@@ -24,7 +25,27 @@ class PlantObservation {
     required this.latitude,
     required this.longitude,
     required this.capturedAt,
+    this.healthStatus,
   });
+
+  factory PlantObservation.fromJson(Map<String, dynamic> json) => PlantObservation(
+        imagePath: json['image_path'] as String? ?? '',
+        plantType: json['plant_type'] as String? ?? '',
+        plantedOn: json['planted_on'] != null
+            ? DateTime.parse(json['planted_on'] as String)
+            : DateTime.now(),
+        soilType: json['soil_type'] as String? ?? '',
+        soilCondition: json['soil_condition'] as String? ?? '',
+        temperature: json['temperature'] as String? ?? '',
+        weatherCondition: json['weather_condition'] as String? ?? '',
+        fertilizerUsed: json['fertilizer_used'] as String? ?? '',
+        latitude: (json['latitude'] as num?)?.toDouble(),
+        longitude: (json['longitude'] as num?)?.toDouble(),
+        capturedAt: json['captured_at'] != null
+            ? DateTime.parse(json['captured_at'] as String)
+            : DateTime.now(),
+        healthStatus: json['health_status'] as String?,
+      );
 
   Map<String, dynamic> toJson() => {
         'image_path': imagePath,
@@ -38,5 +59,6 @@ class PlantObservation {
         'latitude': latitude,
         'longitude': longitude,
         'captured_at': capturedAt.toIso8601String(),
+        if (healthStatus != null) 'health_status': healthStatus,
       };
 }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/app_back_button.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:go_router/go_router.dart';
 import 'package:dio/dio.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../core/network/api_envelope.dart';
+import '../../../core/network/api_helpers.dart';
 
 /// Sprint 1: real login against POST /api/accounts/login/.
 class LoginScreen extends StatefulWidget {
@@ -15,20 +17,24 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const _testFarmerPassword =
+      String.fromEnvironment('TEST_FARMER_PASSWORD');
+
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _authRepo = AuthRepository();
   bool _loading = false;
   String? _error;
 
-  /// DEV-ONLY convenience — fills the shared team test farmer account.
-  /// Gated behind kDebugMode so it never appears in a release build.
+  /// DEV-ONLY convenience — the password is supplied with
+  /// --dart-define=TEST_FARMER_PASSWORD=... and is not stored in source.
+  /// The button is gated behind kDebugMode so it never appears in a release build.
   /// The admin@test.com and survey@test.com accounts are for the React
   /// Admin/Survey Officer web dashboards, not this farmer app — this
   /// Flutter app only ever logs in as role="farmer".
   void _fillTestFarmerAccount() {
     _emailController.text = 'farmer@test.com';
-    _passwordController.text = 'SmartAgri@Farmer2026';
+    _passwordController.text = _testFarmerPassword;
   }
 
   Future<void> _handleLogin() async {
@@ -55,7 +61,9 @@ class _LoginScreenState extends State<LoginScreen> {
           DioExceptionType.receiveTimeout ||
           DioExceptionType.sendTimeout =>
             'Server is taking too long to respond. Try again.',
-          _ => 'Network error: ${e.message ?? e.type}',
+          // 400/401 etc: show the backend's real message (e.g. "No active account
+          // found with the given credentials", "user with this email already exists").
+          _ => extractApiErrorMessage(e),
         };
       });
     } catch (e) {
@@ -69,6 +77,11 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: AppBackButton(fallbackRoute: '/onboarding'),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -107,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 12),
               TextButton(
-                onPressed: () => context.go('/register'),
+                onPressed: () => context.push('/register'),
                 child: const Text("New here? Create an account"),
               ),
               if (kDebugMode) ...[

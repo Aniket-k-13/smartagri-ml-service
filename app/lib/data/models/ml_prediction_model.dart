@@ -1,3 +1,5 @@
+import '../../core/utils/flexible_parsing.dart';
+
 /// Matches apps/surveys/serializers.py::MLPredictionResultSerializer exactly:
 /// {id, status, health_label, disease_type, confidence, timing_flag,
 ///  dosage_factor, final_recommendation, error_message, predicted_at}
@@ -38,9 +40,9 @@ class MlPrediction {
         status: json['status'] as String,
         healthLabel: json['health_label'] as String?,
         diseaseType: json['disease_type'] as String?,
-        confidence: (json['confidence'] as num?)?.toDouble(),
+        confidence: parseFlexibleDouble(json['confidence']),
         timingFlag: json['timing_flag'] as String?,
-        dosageFactor: (json['dosage_factor'] as num?)?.toDouble(),
+        dosageFactor: parseFlexibleDouble(json['dosage_factor']),
         finalRecommendation: json['final_recommendation'] as String?,
         errorMessage: json['error_message'] as String? ?? '',
       );
@@ -65,12 +67,12 @@ class SurveySubmissionResult {
   });
 
   factory SurveySubmissionResult.fromJson(Map<String, dynamic> json) {
-    final stage = json['stage'] as Map<String, dynamic>;
+    final stage = json['stage'] as Map<String, dynamic>?;
     return SurveySubmissionResult(
       id: json['id'] as int,
       cropPlanId: json['crop_plan_id'] as int,
-      stageId: stage['id'] as int,
-      stageName: stage['name'] as String,
+      stageId: stage?['id'] as int? ?? 0,
+      stageName: stage?['name'] as String? ?? '',
       imageUrl: json['image_url'] as String?,
       submissionDate: DateTime.parse(json['submission_date'] as String),
     );

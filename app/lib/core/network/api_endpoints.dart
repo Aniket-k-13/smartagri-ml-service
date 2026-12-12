@@ -21,4 +21,15 @@ class ApiEndpoints {
 
   // apps/surveys/urls.py
   static const String surveyUpload = '/survey/upload/';
+  // NEW (backend change required): the logged-in farmer's own submissions,
+  // including ML result + supervisor review status/notes.
+  static const String mySubmissions = '/survey/my-submissions/';
+
+  // apps/accounts/urls.py (change-password)
+  static const String changePassword = '/accounts/change-password/';
+
+  // apps/notifications/urls.py
+  static const String notifications = '/notifications/';
+  static const String notificationsReadAll = '/notifications/read-all/';
+  static String notificationRead(int id) => '/notifications/$id/read/';
 }

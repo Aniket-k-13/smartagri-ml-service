@@ -229,22 +229,35 @@ class _PlantCameraScreenState extends State<PlantCameraScreen> {
                   child: SafeArea(
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 28),
-                      child: GestureDetector(
-                        onTap: _plantDetected ? _capture : null,
-                        child: Container(
-                          width: 76,
-                          height: 76,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: _plantDetected ? Colors.white : Colors.white38,
-                            border: Border.all(color: Colors.white, width: 4),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_plantDetected && _confidence > 0)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Text(
+                                '${(_confidence * 100).toInt()}% match',
+                                style: const TextStyle(color: Colors.greenAccent, fontSize: 12),
+                              ),
+                            ),
+                          GestureDetector(
+                            onTap: _plantDetected ? _capture : null,
+                            child: Container(
+                              width: 76,
+                              height: 76,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: _plantDetected ? Colors.white : Colors.white38,
+                                border: Border.all(color: Colors.white, width: 4),
+                              ),
+                              child: Icon(
+                                Icons.camera_alt,
+                                color: _plantDetected ? Colors.black : Colors.white54,
+                                size: 30,
+                              ),
+                            ),
                           ),
-                          child: Icon(
-                            Icons.camera_alt,
-                            color: _plantDetected ? Colors.black : Colors.white54,
-                            size: 30,
-                          ),
-                        ),
+                        ],
                       ),
                     ),
                   ),
